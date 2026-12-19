@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="704.0mm" height="444.0mm" viewBox="0 0 704.0 444.0">
+  <title>Troquel Bolsa Mediana M (220×260×100 mm) — OPCIÓN 3 · BOLSA KRAFT EXPRESS &amp; DELIVERY — Punto Belleza</title>
+  <desc>Arte plano vectorial 1:1 en milímetros. Pliego desplegado: 660×370 mm + 3 mm sangrado. Separar capas Corte/Hendido antes de plancha.</desc>
+
+  <rect x="0" y="0" width="704.0" height="444.0" fill="#FFFFFF"/>
+
+  <!-- Encabezado técnico fuera del área de corte -->
+  <text x="22.0" y="12.5" font-family="Georgia, 'Liberation Serif', serif" font-size="7.5" font-weight="bold" fill="#9E005F">PUNTO BELLEZA · OPCIÓN 3 · BOLSA KRAFT EXPRESS &amp; DELIVERY</text>
+  <text x="22.0" y="20.0" font-family="'Liberation Sans', Arial, sans-serif" font-size="4.8" fill="#475569">Papel Kraft Natural 180 g · Impresión Económica 1 Tinta (Deep Wine #9E005F) + Zona Sello QR · Formato Bolsa M: 220 × 260 × 100 mm (Desplegado 660 × 370 mm)</text>
+
+  <!-- Cotas horizontales superiores -->
+  <g font-family="'Liberation Sans', Arial, sans-serif" font-size="4.4" fill="#334155" text-anchor="middle">
+    <text x="32.0" y="27.0">Pegue 20</text>
+    <text x="152.0" y="27.0">FRENTE · 220 mm</text>
+    <text x="312.0" y="27.0">FUELLE · 100 mm</text>
+    <text x="472.0" y="27.0">REVERSO · 220 mm</text>
+    <text x="632.0" y="27.0">FUELLE · 100 mm</text>
+  </g>
+
+  <!-- Cotas verticales izquierdas -->
+  <g font-family="'Liberation Sans', Arial, sans-serif" font-size="4.4" fill="#334155" text-anchor="middle">
+    <text x="11" y="52.0" transform="rotate(-90 11 52.0)">Refuerzo 40</text>
+    <text x="11" y="202.0" transform="rotate(-90 11 202.0)">ALTO CUERPO · 260 mm</text>
+    <text x="11" y="367.0" transform="rotate(-90 11 367.0)">Fondo 70</text>
+  </g>
+
+  <!-- CAPA 1: ARTE FINAL CON SANGRADO 3 MM -->
+  <g id="arte-final">
+    <rect x="19.0" y="29.0" width="666.0" height="376.0" fill="#C9A982"/><rect x="262.0" y="32.0" width="100.0" height="370.0" fill="#B38E63" opacity="0.22"/><rect x="582.0" y="32.0" width="100.0" height="370.0" fill="#B38E63" opacity="0.22"/><g transform="translate(130.333,154.000) scale(0.54167)">
+  <path d="M40 4 C21.22 4 6 19.22 6 38 C6 58.4 28.4 79.4 38.3 90.8 C39.2 91.85 40.8 91.85 41.7 90.8 C51.6 79.4 74 58.4 74 38 C74 19.22 58.78 4 40 4 Z" fill="none" stroke="#9E005F" stroke-width="4.2"/>
+  <circle cx="40" cy="38" r="25.5" fill="none" stroke="#9E005F" stroke-width="2.2"/>
+  <path d="M25.5 51.4 Q40 48.2 54.5 51.4" stroke="#9E005F" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+  <path d="M26.5 47.0 C24.2 41.0 22.8 35.4 21.8 30.8 Q26.8 36.6 31.2 37.2 Q36.4 31.8 40.0 23.0 Q43.6 31.8 48.8 37.2 Q53.2 36.6 58.2 30.8 C57.2 35.4 55.8 41.0 53.5 47.0 Q40 43.8 26.5 47.0 Z" stroke="#9E005F" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <circle cx="21.0" cy="27.0" r="2.05" fill="#9E005F"/>
+  <circle cx="40.0" cy="18.8" r="2.35" fill="#9E005F"/>
+  <circle cx="59.0" cy="27.0" r="2.05" fill="#9E005F"/>
+  <path d="M43.8 29.6 C42.6 32.6 41.5 34.4 38.9 36.6 C40.7 37.3 41.0 38.3 39.7 39.2 C40.8 39.9 41.0 41.1 39.8 42.3 C38.8 43.3 41.2 44.7 45.2 45.2" stroke="#9E005F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M31.2 37.2 Q34.4 41.4 36.8 44.6" stroke="#9E005F" stroke-width="1.6" stroke-linecap="round" opacity="0.85" fill="none"/>
+</g><text x="152.0" y="229.0" text-anchor="middle" font-family="Georgia, 'Liberation Serif', serif" font-size="22" font-weight="bold" letter-spacing="1.4" fill="#9E005F">PUNTO</text><text x="152.0" y="253.0" text-anchor="middle" font-family="Georgia, 'Liberation Serif', serif" font-size="22" font-weight="bold" letter-spacing="1.4" fill="#9E005F">BELLEZA</text><text x="152.0" y="270.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="7.2" font-weight="bold" letter-spacing="1.2" fill="#9E005F">TU PIEL, TU CORONA · @puntobelleza.ve</text><rect x="127.0" y="78.0" width="50" height="72" rx="2" fill="#FFFFFF" fill-opacity="0.22" stroke="#DE0085" stroke-width="0.7" stroke-dasharray="3 2"/><text x="152.0" y="111.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="5.8" font-weight="bold" fill="#5C0037">ZONA DE COLOCACIÓN</text><text x="152.0" y="119.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="5.6" fill="#5C0037">STICKER SELLO QR (50×120 mm)</text><g transform="translate(450.333,154.000) scale(0.54167)">
+  <path d="M40 4 C21.22 4 6 19.22 6 38 C6 58.4 28.4 79.4 38.3 90.8 C39.2 91.85 40.8 91.85 41.7 90.8 C51.6 79.4 74 58.4 74 38 C74 19.22 58.78 4 40 4 Z" fill="none" stroke="#9E005F" stroke-width="4.2"/>
+  <circle cx="40" cy="38" r="25.5" fill="none" stroke="#9E005F" stroke-width="2.2"/>
+  <path d="M25.5 51.4 Q40 48.2 54.5 51.4" stroke="#9E005F" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+  <path d="M26.5 47.0 C24.2 41.0 22.8 35.4 21.8 30.8 Q26.8 36.6 31.2 37.2 Q36.4 31.8 40.0 23.0 Q43.6 31.8 48.8 37.2 Q53.2 36.6 58.2 30.8 C57.2 35.4 55.8 41.0 53.5 47.0 Q40 43.8 26.5 47.0 Z" stroke="#9E005F" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <circle cx="21.0" cy="27.0" r="2.05" fill="#9E005F"/>
+  <circle cx="40.0" cy="18.8" r="2.35" fill="#9E005F"/>
+  <circle cx="59.0" cy="27.0" r="2.05" fill="#9E005F"/>
+  <path d="M43.8 29.6 C42.6 32.6 41.5 34.4 38.9 36.6 C40.7 37.3 41.0 38.3 39.7 39.2 C40.8 39.9 41.0 41.1 39.8 42.3 C38.8 43.3 41.2 44.7 45.2 45.2" stroke="#9E005F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M31.2 37.2 Q34.4 41.4 36.8 44.6" stroke="#9E005F" stroke-width="1.6" stroke-linecap="round" opacity="0.85" fill="none"/>
+</g><text x="472.0" y="229.0" text-anchor="middle" font-family="Georgia, 'Liberation Serif', serif" font-size="22" font-weight="bold" letter-spacing="1.4" fill="#9E005F">PUNTO</text><text x="472.0" y="253.0" text-anchor="middle" font-family="Georgia, 'Liberation Serif', serif" font-size="22" font-weight="bold" letter-spacing="1.4" fill="#9E005F">BELLEZA</text><text x="472.0" y="270.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="7.2" font-weight="bold" letter-spacing="1.2" fill="#9E005F">TU PIEL, TU CORONA · @puntobelleza.ve</text><text x="312.0" y="222.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#9E005F">WhatsApp</text><text x="312.0" y="234.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="7.2" font-weight="bold" fill="#9E005F">+58 412-7889545</text><text x="312.0" y="247.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="6.4" fill="#9E005F">Chacaíto · Caracas</text><text x="632.0" y="222.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#9E005F">WhatsApp</text><text x="632.0" y="234.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="7.2" font-weight="bold" fill="#9E005F">+58 412-7889545</text><text x="632.0" y="247.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="6.4" fill="#9E005F">Chacaíto · Caracas</text>
+    <!-- Zona de pegue blanca (sin tinta para adherencia óptima de goma) -->
+    <polygon points="22.0,82.0 42.0,32.0 42.0,402.0 22.0,392.0" fill="#FFFFFF" fill-opacity="0.88"/>
+    <text x="32.0" y="202.0" text-anchor="middle" font-family="'Liberation Sans', Arial, sans-serif" font-size="4.6" font-weight="bold" fill="#64748B" transform="rotate(-90 32.0 202.0)">SOLAPA DE PEGUE (SIN TINTA / SIN BARNIZ)</text>
+  </g>
+
+  <!-- CAPA 2: TROQUEL (CORTE Y HENDIDOS — NO IMPRIMIR) -->
+  <g id="troquel-tecnico" fill="none">
+    <!-- Sangrado 3 mm -->
+    <rect x="19.0" y="29.0" width="666.0" height="376.0" stroke="#EF4444" stroke-width="0.4" stroke-dasharray="3 2"/>
+
+    <!-- Líneas de hendido / doblez (Verde discontinuo) -->
+    <g stroke="#00A651" stroke-width="0.55" stroke-dasharray="4.5 2.8">
+      <!-- Verticales de paneles -->
+      <line x1="42.0" y1="32.0" x2="42.0" y2="402.0"/>
+      <line x1="262.0" y1="32.0" x2="262.0" y2="402.0"/>
+      <line x1="362.0" y1="32.0" x2="362.0" y2="402.0"/>
+      <line x1="582.0" y1="32.0" x2="582.0" y2="402.0"/>
+      <!-- Horizontales (doblez refuerzo superior, línea V-fold 50mm, línea base fondo) -->
+      <line x1="42.0" y1="72.0" x2="682.0" y2="72.0"/>
+      <line x1="42.0" y1="282.0" x2="682.0" y2="282.0"/>
+      <line x1="42.0" y1="332.0" x2="682.0" y2="332.0"/>
+      <line x1="312.0" y1="32.0" x2="312.0" y2="402.0"/><line x1="262.0" y1="332.0" x2="312.0" y2="282.0"/><line x1="362.0" y1="332.0" x2="312.0" y2="282.0"/><line x1="262.0" y1="332.0" x2="312.0" y2="382.0"/><line x1="362.0" y1="332.0" x2="312.0" y2="382.0"/><line x1="632.0" y1="32.0" x2="632.0" y2="402.0"/><line x1="582.0" y1="332.0" x2="632.0" y2="282.0"/><line x1="682.0" y1="332.0" x2="632.0" y2="282.0"/><line x1="582.0" y1="332.0" x2="632.0" y2="382.0"/><line x1="682.0" y1="332.0" x2="632.0" y2="382.0"/>
+    </g>
+
+    <!-- Línea de corte exterior (Cian sólido) -->
+    <path d="M 22.0,82.0 L 42.0,32.0 L 682.0,32.0 L 682.0,402.0 L 42.0,402.0 L 22.0,392.0 Z" stroke="#009FE3" stroke-width="0.75"/>
+
+    <!-- Perforaciones de asas (Ø5 mm, centro a 22 mm bajo doblez, separación 90 mm) -->
+    <circle cx="107.0" cy="94.0" r="2.6" fill="#FFFFFF" stroke="#009FE3" stroke-width="0.55"/><circle cx="197.0" cy="94.0" r="2.6" fill="#FFFFFF" stroke="#009FE3" stroke-width="0.55"/><circle cx="427.0" cy="94.0" r="2.6" fill="#FFFFFF" stroke="#009FE3" stroke-width="0.55"/><circle cx="517.0" cy="94.0" r="2.6" fill="#FFFFFF" stroke="#009FE3" stroke-width="0.55"/>
+  </g>
+
+  <!-- Pie técnico: leyenda de troquel y referencias CMYK -->
+  <g transform="translate(22.0, 413.0)" font-family="'Liberation Sans', Arial, sans-serif" font-size="4.4" fill="#334155">
+    <line x1="0" y1="2" x2="14" y2="2" stroke="#009FE3" stroke-width="1.2"/>
+    <text x="17" y="3.5" font-weight="bold">Corte (Cian)</text>
+
+    <line x1="62" y1="2" x2="76" y2="2" stroke="#00A651" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <text x="79" y="3.5" font-weight="bold">Hendido / Doblez (Verde)</text>
+
+    <line x1="158" y1="2" x2="172" y2="2" stroke="#EF4444" stroke-width="1.0" stroke-dasharray="2.5 2"/>
+    <text x="175" y="3.5" font-weight="bold">Sangrado 3 mm (Rojo)</text>
+
+    <circle cx="256" cy="2" r="2.2" fill="#FFFFFF" stroke="#009FE3" stroke-width="0.8"/>
+    <text x="262" y="3.5">Perforación asa Ø5 mm (sep. 90 mm)</text>
+
+    <text x="0" y="13.5" font-size="4.1" fill="#475569">Paleta CMYK ref.: Vino #9E005F (25/100/20/22) · Magenta #DE0085 (0/100/12/0) · Amarillo #E6F500 (12/0/100/0) · Gold #E5C185 (10/22/50/0 o Foil) · WhatsApp +58 412-7889545</text>
+  </g>
+</svg>

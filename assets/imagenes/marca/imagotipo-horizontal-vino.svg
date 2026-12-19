@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 96" fill="none" role="img" aria-label="PUNTO BELLEZA · Tu piel, tu corona.">
+  <g transform="translate(2, 0)">
+    <path d="M40 4 C21.22 4 6 19.22 6 38 C6 58.4 28.4 79.4 38.3 90.8 C39.2 91.85 40.8 91.85 41.7 90.8 C51.6 79.4 74 58.4 74 38 C74 19.22 58.78 4 40 4 Z"
+          fill="#DE0085" stroke="#E5C185" stroke-width="2.6"/>
+    <circle cx="40" cy="38" r="25.5" fill="#E6F500" stroke="#9E005F" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M25.5 51.4 Q40 48.2 54.5 51.4" stroke="#9E005F" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M26.5 47.0 C24.2 41.0 22.8 35.4 21.8 30.8 Q26.8 36.6 31.2 37.2 Q36.4 31.8 40.0 23.0 Q43.6 31.8 48.8 37.2 Q53.2 36.6 58.2 30.8 C57.2 35.4 55.8 41.0 53.5 47.0 Q40 43.8 26.5 47.0 Z"
+          stroke="#9E005F" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="21.0" cy="27.0" r="2.05" fill="#9E005F"/>
+    <circle cx="40.0" cy="18.8" r="2.35" fill="#9E005F"/>
+    <circle cx="59.0" cy="27.0" r="2.05" fill="#9E005F"/>
+    <path d="M43.8 29.6 C42.6 32.6 41.5 34.4 38.9 36.6 C40.7 37.3 41.0 38.3 39.7 39.2 C40.8 39.9 41.0 41.1 39.8 42.3 C38.8 43.3 41.2 44.7 45.2 45.2"
+          stroke="#9E005F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31.2 37.2 Q34.4 41.4 36.8 44.6" stroke="#9E005F" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  </g>
+  <text x="93" y="50" fill="#E5C185" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="2.2">PUNTO BELLEZA</text>
+  <line x1="94" y1="60" x2="122" y2="60" stroke="#E6F500" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <text x="94" y="79" fill="#FFFFFF" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" letter-spacing="0.6" opacity="0.94">Tu piel, tu corona.</text>
+</svg>

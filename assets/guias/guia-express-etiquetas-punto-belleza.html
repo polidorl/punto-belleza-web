@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Express: Cómo leer etiquetas cosméticas en 5 minutos | PUNTO BELLEZA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --pb-yellow: #E6F500;
+      --pb-magenta: #DE0085;
+      --pb-wine: #9E005F;
+      --pb-wine-dark: #5C0037;
+      --pb-gold: #E5C185;
+      --pb-cream: #FDFBF7;
+      --ink: #1e293b;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--pb-cream);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra de acciones superior (no se imprime) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(92, 0, 55, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--pb-yellow);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-yellow {
+      background: var(--pb-yellow);
+      color: var(--pb-wine-dark);
+    }
+
+    .btn-green {
+      background: #15803D;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Contenedor tipo documento editorial */
+    .sheet {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: #fff;
+      border: 1px solid rgba(158, 0, 95, 0.14);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(92, 0, 55, 0.08);
+    }
+
+    .cover {
+      background: linear-gradient(135deg, var(--pb-wine-dark) 0%, var(--pb-wine) 100%);
+      color: #fff;
+      padding: 40px 36px 36px;
+      border-bottom: 5px solid var(--pb-yellow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pb-gold);
+      letter-spacing: 0.05em;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pb-yellow);
+      color: var(--pb-wine-dark);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 34px;
+      line-height: 1.18;
+      color: var(--pb-gold);
+      margin: 14px 0 10px;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
+      max-width: 620px;
+    }
+
+    .content {
+      padding: 32px 36px 36px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(158, 0, 95, 0.12);
+      break-inside: avoid;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pb-wine);
+      background: rgba(222, 0, 133, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      color: var(--pb-wine);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .callout {
+      background: var(--pb-cream);
+      border-left: 4px solid var(--pb-magenta);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--pb-cream);
+      border: 1px solid rgba(158, 0, 95, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .card strong {
+      display: block;
+      color: var(--pb-wine);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      background: var(--pb-cream);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(158, 0, 95, 0.1);
+    }
+
+    .check-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--pb-yellow);
+      color: var(--pb-wine-dark);
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ratio-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .ratio-80 {
+      background: var(--pb-cream);
+      border: 2px solid var(--pb-yellow);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .ratio-20 {
+      background: var(--pb-cream);
+      border: 2px solid var(--pb-magenta);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .doc-footer {
+      background: var(--pb-wine);
+      color: #fff;
+      padding: 24px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .doc-footer p {
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .doc-footer strong {
+      color: var(--pb-gold);
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        margin: 12px;
+        border-radius: 18px;
+      }
+
+      .cover,
+      .content,
+      .doc-footer {
+        padding: 24px 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .grid-2,
+      .ratio-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .toolbar,
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+
+      .cover,
+      .doc-footer,
+      .pill,
+      .check-badge,
+      .step-tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Barra superior de descarga/impresión -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span>Sello Educativo · PRIMER Digital</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-yellow" onclick="window.print()">Guardar como PDF / Imprimir</button>
+      <a class="btn btn-green" target="_blank" rel="noopener noreferrer"
+        href="https://wa.me/584127889545?text=%C2%A1Hola%20Punto%20Belleza!%20Ya%20descargu%C3%A9%20la%20Gu%C3%ADa%20Express%20de%20etiquetas%20cosm%C3%A9ticas%20y%20quiero%20asesor%C3%ADa%20para%20armar%20mi%20rutina.">
+        Asesoría WhatsApp
+      </a>
+      <a class="btn btn-outline" href="../../index.html#primer-digital">Volver a la web</a>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <!-- Portada -->
+    <header class="cover">
+      <div class="brand-row">
+        <div class="brand-id">
+          <svg width="42" height="48" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M32 2C15.43 2 2 15.43 2 32C2 51.5 32 74 32 74C32 74 62 51.5 62 32C62 15.43 48.57 2 32 2Z"
+              fill="#DE0085" />
+            <circle cx="32" cy="30" r="22" fill="#E6F500" />
+            <path d="M18 37L15 24L23 30L32 19L41 30L49 24L46 37H18Z" stroke="#9E005F" stroke-width="2.4"
+              stroke-linejoin="round" />
+            <circle cx="15" cy="23" r="1.8" fill="#9E005F" />
+            <circle cx="32" cy="18" r="2" fill="#9E005F" />
+            <circle cx="49" cy="23" r="1.8" fill="#9E005F" />
+            <path d="M37 25C36 28.5 34.5 31 37.5 32.5C35.5 34 36.5 35.8 34.5 37" stroke="#9E005F" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="M19 41H45" stroke="#9E005F" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <span class="brand-name">PUNTO BELLEZA</span>
+            <span class="brand-sub">Tu piel, tu corona · Ciencia &amp; Cosmética</span>
+          </div>
+        </div>
+        <span class="pill">Guía Express Gratuita</span>
+      </div>
+
+      <h1>Cómo leer etiquetas cosméticas en 5 minutos</h1>
+      <p class="lead">
+        Aprende a identificar qué fórmulas realmente entregan resultados en tu piel y tu cabello, evita combinaciones
+        irritantes y arma una rutina efectiva sin pagar de más por marcas de moda.
+      </p>
+    </header>
+
+    <div class="content">
+      <!-- Paso 1 -->
+      <section class="section">
+        <span class="step-tag">Paso 01 · Regla de oro del INCI</span>
+        <h2>Los primeros 5 ingredientes dicen la verdad</h2>
+        <p>
+          En toda etiqueta cosmética (lista <strong>INCI</strong>), los ingredientes se ordenan de <strong>mayor a menor
+            concentración</strong>. Si la portada promete un activo estrella (por ejemplo, Niacinamida o Ceramidas), pero
+          aparece al final después de la fragancia (<em>Parfum</em>) o conservantes, está presente en menos del 1%.
+        </p>
+        <div class="callout">
+          <strong>Truco rápido en tienda o taquilla:</strong> Revisa los primeros 5 a 7 nombres de la lista. Ahí suele
+          concentrarse cerca del <strong>80% de la fórmula real</strong>.
+        </div>
+      </section>
+
+      <!-- Paso 2 -->
+      <section class="section">
+        <span class="step-tag">Paso 02 · Curaduría por Activos</span>
+        <h2>6 activos que sí cumplen lo que prometen</h2>
+        <div class="grid-2">
+          <div class="card">
+            <strong>Niacinamida (2% – 10%)</strong>
+            <span>Equilibra el exceso de sebo, mejora el aspecto de poros y unifica el tono. Ideal para piel mixta o
+              grasa en clima cálido.</span>
+          </div>
+          <div class="card">
+            <strong>Ceramidas + Pantenol</strong>
+            <span>Reparan la barrera cutánea y evitan la sensación tirante tras la limpieza. Clave para todo tipo de
+              piel, incluso sensible.</span>
+          </div>
+          <div class="card">
+            <strong>Ácido Hialurónico Multi-peso</strong>
+            <span>Retiene agua en distintas capas de la piel sin aportar grasa. Aplícalo siempre sobre piel ligeramente
+              húmeda.</span>
+          </div>
+          <div class="card">
+            <strong>Filtros UV SPF 50+ (Toque Seco)</strong>
+            <span>El mejor tratamiento antiedad y antimanchas. Busca acabado invisible sin rastro blanco para usar a
+              diario en Caracas.</span>
+          </div>
+          <div class="card">
+            <strong>Romero, Biotina &amp; Keratina Vegetal</strong>
+            <span>Estimulan el cuero cabelludo y devuelven elasticidad a cabellos con frizz, calor o decoloración sin
+              apelmazar.</span>
+          </div>
+          <div class="card">
+            <strong>Escualano &amp; Péptidos</strong>
+            <span>Nutrición ligera y no comedogénica para maquillaje respirable, puntas secas y cuidado diario de
+              labios.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 3 -->
+      <section class="section">
+        <span class="step-tag">Paso 03 · Compatibilidad</span>
+        <h2>Combinaciones inteligentes vs. errores frecuentes</h2>
+        <ul class="checklist">
+          <li>
+            <span class="check-badge">✓</span>
+            <div><strong>Sí combinan perfecto:</strong> Limpiador con Ceramidas + Serum de Niacinamida o Ácido
+              Hialurónico + Fotoprotector SPF 50+ cada mañana.</div>
+          </li>
+          <li>
+            <span class="check-badge">✓</span>
+            <div><strong>En cabello:</strong> Tónico de Romero en cuero cabelludo + Mascarilla de Keratina de medios a
+              puntas + Aceite seco de Escualano antes del calor.</div>
+          </li>
+          <li>
+            <span class="check-badge">!</span>
+            <div><strong>Evita saturar tu piel:</strong> No combines varios ácidos exfoliantes fuertes en la misma noche
+              ni introduzcas 4 productos nuevos el mismo día (si te irrita, no sabrás cuál fue).</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Paso 4 -->
+      <section class="section">
+        <span class="step-tag">Paso 04 · Regla 80/20 Punto Belleza</span>
+        <h2>Cómo invertir con inteligencia según tu presupuesto</h2>
+        <p>No necesitas 10 pasos para ver resultados reales. Divide tu inversión así:</p>
+        <div class="ratio-box">
+          <div class="ratio-80">
+            <strong style="color:#5C0037; font-size:15px;">80% Esenciales Diarios</strong>
+            <p style="margin-top:6px; font-size:13px; color:#475569;">
+              Limpiador suave + 1 activo objetivo (ej. Niacinamida) + Protector solar SPF 50+. Resuelven el 80% de las
+              necesidades de tu piel.
+            </p>
+          </div>
+          <div class="ratio-20">
+            <strong style="color:#9E005F; font-size:15px;">20% Innovación &amp; Potenciadores</strong>
+            <p style="margin-top:6px; font-size:13px; color:#475569;">
+              Activos extra de tendencia como Ácido Hialurónico Multi-peso, Escualano termoprotector o Lip Oil con
+              Péptidos para llevar tu rutina al siguiente nivel.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 5 -->
+      <section class="section">
+        <span class="step-tag">Paso 05 · Checklist antes de comprar</span>
+        <h2>Revisa estos 4 puntos en 30 segundos</h2>
+        <ul class="checklist">
+          <li>
+            <span class="check-badge">1</span>
+            <div><strong>Símbolo PAO (ej. 6M / 12M):</strong> Indica cuántos meses dura el producto una vez abierto.
+            </div>
+          </li>
+          <li>
+            <span class="check-badge">2</span>
+            <div><strong>Clima húmedo:</strong> En Caracas prioriza geles, fluidos toque seco y maquillaje no
+              comedogénico.</div>
+          </li>
+          <li>
+            <span class="check-badge">3</span>
+            <div><strong>100% Originalidad:</strong> Compra solo en comercios que respalden lotes originales y asesoría
+              por activo.</div>
+          </li>
+          <li>
+            <span class="check-badge">4</span>
+            <div><strong>Una duda = asesoría gratis:</strong> Escríbenos antes de comprar y te ayudamos a elegir sin
+              gastar de más.</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      <div>
+        <p><strong>PUNTO BELLEZA · Conectando la Ciencia con tu Piel y tu Bolsillo</strong></p>
+        <p>Taquilla Express en Chacaíto, Caracas · Envíos nacionales MRW, Zoom y Tealca · WhatsApp: +58 412-7889545</p>
+      </div>
+      <a class="btn btn-yellow no-print" target="_blank" rel="noopener noreferrer"
+        href="https://wa.me/584127889545?text=%C2%A1Hola%20Punto%20Belleza!%20Acabo%20de%20leer%20la%20Gu%C3%ADa%20Express%20y%20quiero%20ayuda%20para%20elegir%20mis%20activos.">
+        Armar mi rutina por WhatsApp
+      </a>
+    </footer>
+  </main>
+</body>
+
+</html>

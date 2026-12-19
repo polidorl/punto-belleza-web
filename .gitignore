@@ -1,0 +1,23 @@
+# Datos internos del negocio (costos, márgenes, stock y lotes privados)
+assets/data/inventario-interno-google-sheets.csv
+
+# Variables de entorno y credenciales locales
+.env
+.env.*
+
+# Metadatos locales de despliegue (Vercel)
+.vercel
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores y archivos temporales
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.log
+*.tmp

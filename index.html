@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUNTO BELLEZA | Conectando la Ciencia con tu Piel y tu Bolsillo</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/imagenes/marca/favicon.svg" />
+  <meta name="description"
+    content="Punto Belleza: Cosmética accesible con curaduría por activos en Caracas. Skincare inteligente, cuidado capilar, maquillaje no comedogénico y diagnóstico PRIMER." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'pb-yellow': '#E6F500',
+            'pb-magenta': '#DE0085',
+            'pb-wine': '#9E005F',
+            'pb-wine-dark': '#5C0037',
+            'pb-gold': '#E5C185',
+            'pb-cream': '#FDFBF7',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Trama halftone dorada/amarilla para el Hero */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(230, 245, 0, 0.24) 2px, transparent 2px);
+      background-size: 18px 18px;
+    }
+
+    /* Transición suave para el gráfico donut 80/20 */
+    .donut-segment {
+      transition: stroke-width 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+
+    .donut-segment:hover {
+      opacity: 0.88;
+    }
+
+    /* Ocultar scrollbar en pestañas móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pantalla de acceso privado (evita destello del contenido antes de desbloquear) */
+    html.pb-gate-locked,
+    html.pb-gate-locked body {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    html.pb-gate-locked #accessGate {
+      display: flex;
+    }
+
+    html:not(.pb-gate-locked) #accessGate {
+      display: none;
+    }
+  </style>
+
+  <script>
+    // =========================================================================
+    // CONTROL DE ACCESO PRIVADO
+    // Cambia `enabled: false` cuando quieras abrir la web al público sin clave.
+    // =========================================================================
+    window.PB_ACCESS_CONFIG = {
+      enabled: true,
+      storageKey: 'puntoBelleza_access_v1',
+      passwordHash: 'e6bea6626a6471c5e9d727ad3661f0bf1797e851840a227006541e0025f5de1d'
+    };
+
+    (function () {
+      try {
+        if (!window.PB_ACCESS_CONFIG.enabled) return;
+        if (sessionStorage.getItem(window.PB_ACCESS_CONFIG.storageKey) === window.PB_ACCESS_CONFIG.passwordHash) return;
+      } catch (_) { }
+      document.documentElement.classList.add('pb-gate-locked');
+    })();
+  </script>
+</head>
+
+<body class="bg-pb-cream text-slate-900 font-sans antialiased selection:bg-pb-magenta selection:text-white">
+
+  <!-- PANTALLA DE ACCESO PRIVADO -->
+  <div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessGateTitle"
+    style="position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#5C0037 0%,#9E005F 58%,#7B004A 100%);"
+    class="fixed inset-0 z-[100] items-center justify-center p-4 sm:p-6 overflow-y-auto text-white">
+    <div class="absolute inset-0 halftone-bg opacity-45 pointer-events-none"></div>
+    <div
+      class="relative z-10 w-full max-w-md rounded-3xl bg-white/10 backdrop-blur-md border border-pb-gold/35 p-6 sm:p-8 shadow-2xl text-center">
+      <img src="./assets/imagenes/marca/isotipo-punto-belleza-vino.svg" alt="Punto Belleza" width="64" height="76"
+        class="w-16 h-20 mx-auto object-contain drop-shadow-lg" />
+      <span
+        class="mt-4 inline-block px-3 py-1 rounded-full bg-pb-yellow text-pb-wine-dark text-[11px] font-extrabold uppercase tracking-widest">
+        Acceso Privado
+      </span>
+      <h2 id="accessGateTitle" class="mt-3 font-serif text-2xl sm:text-3xl font-extrabold tracking-wide text-pb-gold">
+        PUNTO BELLEZA
+      </h2>
+      <p class="mt-2 text-sm text-white/90 leading-relaxed">
+        Ingresa la contraseña para acceder a la vista previa del sitio y catálogo.
+      </p>
+
+      <form id="accessGateForm" class="mt-6 space-y-3.5 text-left" novalidate>
+        <div>
+          <label for="accessPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-pb-gold mb-1.5">
+            Contraseña de acceso
+          </label>
+          <div class="relative">
+            <input id="accessPasswordInput" type="password" autocomplete="current-password" required
+              placeholder="Escribe la contraseña"
+              class="w-full pl-4 pr-12 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pb-yellow" />
+            <button id="toggleAccessPwdBtn" type="button" aria-label="Mostrar contraseña"
+              class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-pb-wine hover:bg-pb-wine/10 transition-colors">
+              <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="eyeClosedIcon" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="accessGateError" role="alert"
+          class="hidden text-xs font-bold text-pb-yellow bg-pb-wine-dark/90 border border-pb-yellow/40 rounded-xl px-3.5 py-2.5">
+          Contraseña incorrecta. Verifica mayúsculas y vuelve a intentarlo.
+        </p>
+
+        <button type="submit"
+          class="w-full py-3.5 px-5 rounded-xl bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold text-sm transition-colors shadow-lg">
+          Ingresar a Punto Belleza
+        </button>
+      </form>
+
+      <p class="mt-5 text-[11px] uppercase tracking-[0.2em] text-white/75 font-semibold">
+        Tu piel, tu corona · Caracas
+      </p>
+    </div>
+  </div>
+
+  <!-- Barra de anuncios superior -->
+  <div class="bg-pb-wine-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    <span class="text-pb-yellow font-bold">TU PIEL, TU CORONA</span> · Curaduría experta por activos en Caracas ·
+    Entregas y Taquilla en Chacaíto
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pb-wine/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Imagotipo PUNTO BELLEZA -->
+        <a href="#inicio" class="flex items-center gap-2.5 group" aria-label="Inicio Punto Belleza">
+          <img src="./assets/imagenes/marca/isotipo-punto-belleza.svg" alt="" width="40" height="48"
+            class="w-9 h-10 sm:w-10 sm:h-12 shrink-0 object-contain transition-transform group-hover:scale-105"
+            aria-hidden="true" />
+          <div class="leading-tight">
+            <span class="block font-serif text-lg sm:text-xl font-extrabold tracking-wide text-pb-wine">PUNTO
+              BELLEZA</span>
+            <span
+              class="block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-slate-600">Ciencia
+              &amp; Cosmética</span>
+          </div>
+        </a>
+
+        <!-- Navegación Escritorio -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-semibold text-slate-700">
+          <a href="#concepto" class="hover:text-pb-magenta transition-colors">Concepto</a>
+          <a href="#catalogo" class="hover:text-pb-magenta transition-colors">Catálogo</a>
+          <a href="#primer-digital" class="hover:text-pb-magenta transition-colors">PRIMER Digital</a>
+          <a href="#consulta" class="hover:text-pb-magenta transition-colors">Consulta</a>
+          <a href="#visitanos" class="hover:text-pb-magenta transition-colors">Visítanos</a>
+          <a href="#empaque" class="hover:text-pb-magenta transition-colors">Empaque</a>
+          <a href="#faq" class="hover:text-pb-magenta transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Acciones (Carrito + Menú Móvil) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="openCartBtn" type="button"
+            class="relative inline-flex items-center gap-2 bg-pb-wine hover:bg-pb-magenta text-white px-3.5 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm"
+            aria-label="Abrir carrito de compras">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Pedido</span>
+            <span id="cartCount"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-pb-yellow text-pb-wine-dark">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button"
+            class="md:hidden p-2 rounded-lg text-pb-wine hover:bg-pb-wine/10 transition-colors" aria-label="Abrir menú">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-pb-wine/10 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#concepto"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">Concepto</a>
+      <a href="#catalogo"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">Catálogo
+        Inteligente</a>
+      <a href="#primer-digital"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">PRIMER
+        Digital</a>
+      <a href="#consulta"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">Consulta
+        Rápida</a>
+      <a href="#visitanos"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">Visítanos
+        (Taquilla &amp; Tienda)</a>
+      <a href="#empaque"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">Identidad
+        &amp; Empaque</a>
+      <a href="#faq"
+        class="mobile-link block px-3 py-2 rounded-lg font-semibold text-slate-800 hover:bg-pb-wine/5 hover:text-pb-magenta">Preguntas
+        Frecuentes</a>
+    </div>
+  </header>
+
+  <!-- HERO EDITORIAL -->
+  <section id="inicio"
+    class="relative overflow-hidden bg-gradient-to-br from-pb-wine-dark via-pb-wine to-[#7B004A] text-white">
+    <!-- Trama halftone decorativa -->
+    <div class="absolute inset-0 halftone-bg opacity-45 pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-pb-magenta/30 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-pb-yellow/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div
+            class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/10 border border-pb-gold/30 text-pb-gold text-[11px] sm:text-sm font-semibold tracking-wide sm:tracking-wider uppercase mb-4">
+            <span class="w-2 h-2 rounded-full bg-pb-yellow animate-pulse shrink-0"></span>
+            Cosmética Accesible · Curaduría por Activos
+          </div>
+
+          <h1
+            class="flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 font-serif text-[1.75rem] sm:text-5xl lg:text-[3.15rem] xl:text-[3.5rem] font-extrabold tracking-wide text-pb-gold leading-none"
+            aria-label="PUNTO BELLEZA">
+            <span>PUNTO</span>
+            <img src="./assets/imagenes/marca/isotipo-punto-belleza-vino.svg" alt="" width="56" height="67"
+              class="w-9 sm:w-12 lg:w-14 h-auto shrink-0 drop-shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
+              aria-hidden="true" />
+            <span>BELLEZA</span>
+          </h1>
+          <p class="mt-4 font-serif italic text-xl sm:text-2xl text-white/95">
+            “Conectando la Ciencia con tu Piel y tu Bolsillo.”
+          </p>
+          <p class="mt-4 text-base sm:text-lg text-white/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Elegimos cada fórmula por su concentración real de ingredientes activos —no por marcas de moda— para que
+            construyas una rutina efectiva de Skincare, Capilar y Maquillaje sin pagar de más.
+          </p>
+
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+            <a href="#catalogo"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold px-7 py-3.5 rounded-full transition-all shadow-lg hover:shadow-xl">
+              Explorar Catálogo
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#consulta"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-pb-magenta hover:bg-[#c40075] text-white border border-white/25 font-bold px-7 py-3.5 rounded-full transition-all shadow-md">
+              Consulta Rápida PRIMER
+            </a>
+          </div>
+
+          <!-- Indicadores rápidos -->
+          <div class="mt-7 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="text-2xl font-extrabold text-pb-yellow">80/20</p>
+              <p class="text-xs text-white/90 mt-0.5">Inventario inteligente</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-pb-gold">100%</p>
+              <p class="text-xs text-white/90 mt-0.5">Curado por activos</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-white">2 min</p>
+              <p class="text-xs text-white/90 mt-0.5">Diagnóstico PRIMER</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emblema Editorial Derecho -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div
+            class="relative w-72 sm:w-80 p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-pb-gold/30 shadow-2xl text-center">
+            <div class="absolute inset-0 rounded-3xl halftone-bg opacity-60 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <img src="./assets/imagenes/marca/isotipo-punto-belleza-vino.svg" alt="Emblema Punto Belleza" width="112"
+                height="134" class="w-28 h-32 object-contain drop-shadow-xl" />
+              <span class="mt-4 font-serif text-2xl font-bold text-pb-gold tracking-wider">PUNTO BELLEZA</span>
+              <span class="mt-1 text-xs uppercase tracking-[0.22em] text-white/90 font-semibold">Tu piel, tu
+                corona</span>
+              <div
+                class="mt-5 w-full pt-4 border-t border-white/15 flex items-center justify-between text-xs text-white/85">
+                <span>Digital &amp; Físico</span>
+                <span class="px-2.5 py-1 rounded-full bg-pb-yellow text-pb-wine-dark font-bold">Chacaíto · CCS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRANJA DE CONFIANZA COMERCIAL -->
+  <section aria-label="Garantías, pagos y envíos" class="bg-white border-b border-pb-wine/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pb-cream/70 border border-pb-wine/10">
+          <span class="w-10 h-10 rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-extrabold text-pb-wine">100% Curaduría Original</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-snug">Fórmulas verificadas por concentración real de
+              activos.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pb-cream/70 border border-pb-wine/10">
+          <span class="w-10 h-10 rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-extrabold text-pb-wine">Pagos Locales Flexibles</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-snug">Pago Móvil, Transferencia, Zelle, Binance y divisas.
+            </p>
+            <span
+              class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-pb-yellow text-pb-wine-dark text-[11px] font-extrabold uppercase tracking-wide">Pronto
+              con Cashea</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pb-cream/70 border border-pb-wine/10">
+          <span class="w-10 h-10 rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-extrabold text-pb-wine">Taquilla &amp; Delivery CCS</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-snug">Retiro express en Chacaíto y entregas rápidas en
+              Caracas.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pb-cream/70 border border-pb-wine/10">
+          <span class="w-10 h-10 rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-extrabold text-pb-wine">Envíos Nacionales</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-snug">Despachos seguros a toda Venezuela por MRW, Zoom y
+              Tealca.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 2: EL CONCEPTO (QUÉ & CÓMO) -->
+  <section id="concepto" class="py-10 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 sm:scroll-mt-20">
+    <div class="text-center max-w-3xl mx-auto">
+      <span
+        class="inline-block px-3.5 py-1 rounded-full bg-pb-magenta/10 text-pb-wine text-xs font-extrabold uppercase tracking-widest">Manifiesto
+        de Marca</span>
+      <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-pb-wine">El Concepto: Qué hacemos y Cómo lo
+        logramos</h2>
+      <p class="mt-2.5 text-slate-600 text-base sm:text-lg">
+        Rompemos el mito de que el cuidado efectivo tiene que ser costoso. Combinamos educación clara con fórmulas
+        probadas.
+      </p>
+    </div>
+
+    <div class="mt-7 sm:mt-8 grid md:grid-cols-2 gap-6 lg:gap-8">
+      <!-- QUÉ -->
+      <div class="bg-white rounded-3xl p-7 sm:p-8 border border-pb-wine/10 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-pb-magenta">Pilar 01</span>
+            <h3 class="font-serif text-2xl font-bold text-pb-wine">QUÉ · Cosméticos con Propósito</h3>
+          </div>
+          <span
+            class="w-11 h-11 rounded-2xl bg-pb-yellow flex items-center justify-center text-pb-wine-dark font-extrabold">3</span>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-pb-cream border border-pb-wine/10 text-center">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+              </svg>
+            </div>
+            <h4 class="font-bold text-sm text-pb-wine">Skincare</h4>
+            <p class="text-xs text-slate-600 mt-1">Activos de eficacia comprobada.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-pb-cream border border-pb-wine/10 text-center">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h4 class="font-bold text-sm text-pb-wine">Capilar</h4>
+            <p class="text-xs text-slate-600 mt-1">Salud real desde el cuero cabelludo.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-pb-cream border border-pb-wine/10 text-center">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-pb-wine text-pb-yellow flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h4 class="font-bold text-sm text-pb-wine">Maquillaje</h4>
+            <p class="text-xs text-slate-600 mt-1">Fórmulas no comedogénicas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÓMO -->
+      <div class="bg-pb-wine text-white rounded-3xl p-7 sm:p-8 shadow-md relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-40 h-40 bg-pb-magenta/30 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pb-yellow">Pilar 02</span>
+          <h3 class="font-serif text-2xl font-bold text-pb-gold">CÓMO · Educar, Accesible, Digital &amp; Físico</h3>
+          <ul class="mt-6 space-y-4">
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 w-6 h-6 rounded-full bg-pb-yellow text-pb-wine-dark flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+              <div>
+                <p class="font-bold text-sm sm:text-base">Necesidades detectadas en digital</p>
+                <p class="text-xs sm:text-sm text-white/90">Escuchamos los problemas reales de nuestra comunidad para
+                  traer las soluciones exactas.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 w-6 h-6 rounded-full bg-pb-yellow text-pb-wine-dark flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+              <div>
+                <p class="font-bold text-sm sm:text-base">Curaduría por Activos, no marcas de moda</p>
+                <p class="text-xs sm:text-sm text-white/90">Priorizamos Niacinamida, Ceramidas, Ácido Hialurónico y
+                  Péptidos a precios justos.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 w-6 h-6 rounded-full bg-pb-yellow text-pb-wine-dark flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+              <div>
+                <p class="font-bold text-sm sm:text-base">Experiencia híbrida sin fricción</p>
+                <p class="text-xs sm:text-sm text-white/90">Diagnóstico online, cierre ágil por WhatsApp y retiro o
+                  asesoría en nuestra taquilla física.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 5 & 6: ZONIFICACIÓN, CATÁLOGO INTELIGENTE Y REGLA 80/20 -->
+  <section id="catalogo" class="py-8 sm:py-10 bg-white border-y border-pb-wine/10 scroll-mt-16 sm:scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-5">
+        <div class="max-w-2xl">
+          <span
+            class="inline-block px-3 py-0.5 rounded-full bg-pb-wine/10 text-pb-wine text-[11px] font-extrabold uppercase tracking-widest">Zonificación
+            &amp; Inventario</span>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-pb-wine">Catálogo Inteligente por Activos</h2>
+          <p class="mt-0.5 text-xs sm:text-sm text-slate-600">
+            Filtra por zona, busca tu activo favorito o usa el gráfico <strong>80/20</strong> para alternar esenciales e
+            innovación.
+          </p>
+        </div>
+
+        <!-- Gráfico Donut Interactivo Regla 80/20 -->
+        <div
+          class="bg-pb-cream border border-pb-wine/15 rounded-2xl p-2.5 sm:p-3 flex items-center gap-3.5 shadow-sm shrink-0">
+          <div class="relative w-16 h-16 sm:w-[70px] sm:h-[70px] shrink-0">
+            <svg viewBox="0 0 42 42" class="w-full h-full -rotate-90" aria-label="Gráfico interactivo regla 80/20">
+              <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#f1e4ec" stroke-width="5"></circle>
+              <!-- 80% Alta Rotación -->
+              <circle id="donut80" class="donut-segment" cx="21" cy="21" r="15.9155" fill="transparent" stroke="#E6F500"
+                stroke-width="6" stroke-dasharray="80 20" stroke-dashoffset="0" onclick="setRatioFilter('80')"></circle>
+              <!-- 20% Innovación -->
+              <circle id="donut20" class="donut-segment" cx="21" cy="21" r="15.9155" fill="transparent" stroke="#DE0085"
+                stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-80" onclick="setRatioFilter('20')">
+              </circle>
+            </svg>
+            <button type="button" onclick="setRatioFilter('all')"
+              class="absolute inset-0 flex flex-col items-center justify-center text-center"
+              title="Ver todo el inventario">
+              <span id="donutLabel" class="text-[11px] font-extrabold text-pb-wine leading-none">80/20</span>
+              <span class="text-[10px] font-bold text-slate-700 leading-tight mt-0.5">Todos</span>
+            </button>
+          </div>
+          <div class="space-y-1 text-xs">
+            <p class="font-bold text-pb-wine uppercase tracking-wider text-[11px] leading-none">Regla del Inventario</p>
+            <button type="button" onclick="setRatioFilter('80')" id="btnRatio80"
+              class="flex items-center gap-2 text-left hover:text-pb-wine transition-colors leading-tight">
+              <span class="w-2.5 h-2.5 rounded-full bg-pb-yellow border border-pb-wine/30 shrink-0"></span>
+              <span><strong>80%</strong> Alta Rotación (Esenciales)</span>
+            </button>
+            <button type="button" onclick="setRatioFilter('20')" id="btnRatio20"
+              class="flex items-center gap-2 text-left hover:text-pb-magenta transition-colors leading-tight">
+              <span class="w-2.5 h-2.5 rounded-full bg-pb-magenta shrink-0"></span>
+              <span><strong>20%</strong> Innovación &amp; Tendencia</span>
+            </button>
+            <button type="button" onclick="setRatioFilter('all')" id="btnRatioAll"
+              class="text-[11px] font-bold text-pb-wine underline leading-none">
+              Mostrar todo (100%)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Zonas Interactivas -->
+      <div class="mt-3.5 sm:mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <button type="button" onclick="setZoneFilter('skincare')" data-zone="skincare"
+          class="zone-card text-left px-3 py-2.5 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 border-pb-wine/15 bg-pb-cream hover:border-pb-magenta transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-pb-magenta uppercase">Zona 01</span>
+            <span id="zoneCount-skincare" class="text-[11px] font-bold text-pb-wine/80">10</span>
+          </div>
+          <h3 class="font-serif font-bold text-[15px] sm:text-base leading-snug text-pb-wine">Skincare Inteligente
+          </h3>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">Limpieza, serums y fotoprotección.</p>
+        </button>
+
+        <button type="button" onclick="setZoneFilter('capilar')" data-zone="capilar"
+          class="zone-card text-left px-3 py-2.5 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 border-pb-wine/15 bg-pb-cream hover:border-pb-magenta transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-pb-magenta uppercase">Zona 02</span>
+            <span id="zoneCount-capilar" class="text-[11px] font-bold text-pb-wine/80">10</span>
+          </div>
+          <h3 class="font-serif font-bold text-[15px] sm:text-base leading-snug text-pb-wine">Cuidado Capilar</h3>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">Nutrición, fuerza y control frizz.</p>
+        </button>
+
+        <button type="button" onclick="setZoneFilter('maquillaje')" data-zone="maquillaje"
+          class="zone-card text-left px-3 py-2.5 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 border-pb-wine/15 bg-pb-cream hover:border-pb-magenta transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-pb-magenta uppercase">Zona 03</span>
+            <span id="zoneCount-maquillaje" class="text-[11px] font-bold text-pb-wine/80">10</span>
+          </div>
+          <h3 class="font-serif font-bold text-[15px] sm:text-base leading-snug text-pb-wine">Maquillaje Seguro
+          </h3>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">No comedogénico y piel fresca.</p>
+        </button>
+
+        <a href="#consulta"
+          class="text-left px-3 py-2.5 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 border-pb-magenta bg-pb-wine text-white hover:bg-pb-wine-dark transition-all shadow-sm">
+          <span class="text-[11px] font-extrabold text-pb-yellow uppercase">Zona 04</span>
+          <h3 class="font-serif font-bold text-[15px] sm:text-base leading-snug text-pb-gold">Consulta Rápida</h3>
+          <p class="text-xs text-white/90 mt-0.5 leading-snug">Diagnóstico PRIMER en 3 pasos →</p>
+        </a>
+      </div>
+
+      <!-- Subcategorías dinámicas (aparecen al seleccionar una zona) -->
+      <div id="subcategoryBar" class="hidden mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+        role="group" aria-label="Filtrar por subcategoría"></div>
+
+      <!-- Barra de búsqueda por ingrediente activo + ordenamiento + reset -->
+      <div id="catalogResultsBar"
+        class="mt-3 sm:mt-3.5 scroll-mt-20 flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="activeSearch" type="text"
+            placeholder="Buscar por activo, producto o subcategoría (ej. Niacinamida, Shampoo, SPF...)"
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-pb-wine/20 bg-pb-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-pb-magenta text-base sm:text-sm" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+          <label for="catalogSort" class="sr-only">Ordenar productos</label>
+          <select id="catalogSort"
+            class="px-3 py-2 rounded-xl border border-pb-wine/20 bg-pb-cream text-xs font-bold text-pb-wine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pb-magenta">
+            <option value="recommended">Orden: 80% Esenciales</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
+          <button type="button" onclick="resetCatalogFilters()"
+            class="px-3.5 py-2 rounded-xl border border-pb-wine/20 text-xs font-bold text-pb-wine hover:bg-pb-wine/5 transition-colors shrink-0">
+            Ver todas
+          </button>
+          <span id="catalogCount"
+            class="text-xs font-bold text-pb-wine bg-pb-cream px-3 py-1.5 rounded-full border border-pb-wine/15 whitespace-nowrap"></span>
+        </div>
+      </div>
+
+      <!-- Chips Rápidos de Activos Populares -->
+      <div class="mt-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2" role="group"
+        aria-label="Filtros rápidos por ingrediente activo">
+        <span class="text-xs font-bold text-slate-600 mr-1">Activos populares:</span>
+        <button type="button" data-active-chip="Niacinamida" onclick="toggleActiveChip('Niacinamida')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Niacinamida</button>
+        <button type="button" data-active-chip="Ceramidas" onclick="toggleActiveChip('Ceramidas')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Ceramidas</button>
+        <button type="button" data-active-chip="SPF 50+" onclick="toggleActiveChip('SPF 50+')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">SPF
+          50+</button>
+        <button type="button" data-active-chip="Hialurónico" onclick="toggleActiveChip('Hialurónico')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Ácido
+          Hialurónico</button>
+        <button type="button" data-active-chip="Romero" onclick="toggleActiveChip('Romero')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Romero</button>
+        <button type="button" data-active-chip="Keratina" onclick="toggleActiveChip('Keratina')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Keratina</button>
+        <button type="button" data-active-chip="Escualano" onclick="toggleActiveChip('Escualano')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Escualano</button>
+        <button type="button" data-active-chip="Péptidos" onclick="toggleActiveChip('Péptidos')"
+          class="active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors">Péptidos</button>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="catalogGrid" class="mt-3.5 sm:mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+      <!-- Paginación Progresiva (Alta Velocidad Móvil) -->
+      <div id="catalogPagination" class="hidden mt-6 flex flex-col items-center justify-center gap-2.5 text-center">
+        <p id="catalogShowingText" class="text-xs font-semibold text-slate-600"></p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="loadMoreBtn" type="button" onclick="loadMoreProducts()"
+            class="px-6 py-3 rounded-full bg-pb-wine hover:bg-pb-magenta text-white text-xs sm:text-sm font-extrabold shadow-md transition-colors">
+            Mostrar más productos
+          </button>
+          <button id="showAllBtn" type="button" onclick="showAllProducts()"
+            class="px-4 py-3 rounded-full border border-pb-wine/25 bg-pb-cream hover:border-pb-magenta text-pb-wine text-xs font-bold transition-colors">
+            Ver todos
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 3: PRIMER DIGITAL -->
+  <section id="primer-digital" class="py-10 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 sm:scroll-mt-20">
+    <div class="text-center max-w-3xl mx-auto">
+      <span
+        class="inline-block px-3.5 py-1 rounded-full bg-pb-yellow text-pb-wine-dark text-xs font-extrabold uppercase tracking-widest">Sello
+        Educativo · PRIMER Digital</span>
+      <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-pb-wine">Aprende a elegir lo que tu piel necesita
+      </h2>
+      <p class="mt-2.5 text-slate-600">
+        Recursos gratuitos, cápsulas prácticas y guías low-ticket ($5–$9) diseñadas para que nunca más compres un
+        producto por moda.
+      </p>
+    </div>
+
+    <!-- Lead Magnet Gratuito -->
+    <div
+      class="mt-7 sm:mt-8 bg-gradient-to-r from-pb-wine-dark to-pb-wine rounded-3xl p-6 sm:p-8 text-white shadow-xl grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div class="lg:col-span-7">
+        <span
+          class="inline-block px-3 py-1 rounded-full bg-pb-yellow text-pb-wine-dark text-xs font-extrabold uppercase">Lead
+          Magnet Gratuito</span>
+        <h3 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-pb-gold">Guía Express: Cómo leer etiquetas
+          cosméticas en 5 minutos</h3>
+        <p class="mt-2 text-sm sm:text-base text-white/85">
+          Descubre qué activos sí cumplen lo que prometen, cómo evitar combinaciones irritantes y cómo armar tu rutina
+          base según tu presupuesto.
+        </p>
+      </div>
+      <div class="lg:col-span-5">
+        <form id="leadMagnetForm" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-3">
+          <label for="leadEmail" class="block text-xs font-bold uppercase tracking-wider text-pb-yellow">Abre y guarda
+            tu
+            Guía Express al instante</label>
+          <input id="leadEmail" type="email" required placeholder="tu.correo@ejemplo.com"
+            class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pb-yellow" />
+          <button type="submit"
+            class="w-full bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold py-3 rounded-xl text-sm transition-colors shadow-md">
+            Abrir y Guardar Guía Gratuita
+          </button>
+          <div id="leadFeedback"
+            class="hidden text-xs font-semibold text-white bg-pb-wine-dark/80 border border-pb-gold/30 rounded-xl p-3 space-y-2.5">
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 3 Info-productos Low-ticket ($5-$10) -->
+    <div class="mt-8 sm:mt-10">
+      <h3 class="font-serif text-2xl font-bold text-pb-wine mb-5">3 Info-productos Low-Ticket ($5 – $9)</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Info 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-pb-wine/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-pb-magenta/10 text-pb-wine text-xs font-bold">PDF
+                Descargable</span>
+              <span class="text-xl font-extrabold text-pb-wine">$5</span>
+            </div>
+            <h4 class="mt-4 font-serif text-xl font-bold text-pb-wine">Manual de Rutina Inteligente</h4>
+            <p class="mt-2 text-sm text-slate-600">Paso a paso AM/PM para piel grasa, mixta, seca o sensible usando
+              pocos productos y máximos resultados.</p>
+          </div>
+          <button type="button" onclick="addToCart('info-manual')"
+            class="mt-6 w-full py-2.5 rounded-xl bg-pb-wine hover:bg-pb-magenta text-white text-sm font-bold transition-colors">
+            Agregar al pedido ($5)
+          </button>
+        </div>
+
+        <!-- Info 2 -->
+        <div
+          class="bg-white rounded-2xl p-6 border-2 border-pb-magenta shadow-md flex flex-col justify-between relative">
+          <span
+            class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-pb-yellow text-pb-wine-dark text-[11px] font-extrabold uppercase">Más
+            elegido</span>
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-pb-magenta/10 text-pb-wine text-xs font-bold">Video
+                Masterclass</span>
+              <span class="text-xl font-extrabold text-pb-wine">$9</span>
+            </div>
+            <h4 class="mt-4 font-serif text-xl font-bold text-pb-wine">Masterclass: Activos que Sí Funcionan</h4>
+            <p class="mt-2 text-sm text-slate-600">45 minutos de formación directa sobre Niacinamida, Retinoides, Ácidos
+              exfoliantes y reconstrucción capilar.</p>
+          </div>
+          <button type="button" onclick="addToCart('info-masterclass')"
+            class="mt-6 w-full py-2.5 rounded-xl bg-pb-magenta hover:bg-pb-wine text-white text-sm font-bold transition-colors">
+            Agregar al pedido ($9)
+          </button>
+        </div>
+
+        <!-- Info 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-pb-wine/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-pb-magenta/10 text-pb-wine text-xs font-bold">Plantilla
+                Interactiva</span>
+              <span class="text-xl font-extrabold text-pb-wine">$7</span>
+            </div>
+            <h4 class="mt-4 font-serif text-xl font-bold text-pb-wine">Bitácora de Piel &amp; Cabello</h4>
+            <p class="mt-2 text-sm text-slate-600">Registra tus activos, fechas de vencimiento (PAO) y resultados
+              semanales para invertir solo en lo que te funciona.</p>
+          </div>
+          <button type="button" onclick="addToCart('info-bitacora')"
+            class="mt-6 w-full py-2.5 rounded-xl bg-pb-wine hover:bg-pb-magenta text-white text-sm font-bold transition-colors">
+            Agregar al pedido ($7)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Cápsulas Educativas con Modal -->
+    <div class="mt-8 sm:mt-10">
+      <h3 class="font-serif text-2xl font-bold text-pb-wine mb-5">Cápsulas Educativas Rápidas</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl p-6 border border-pb-wine/10 hover:border-pb-magenta transition-colors">
+          <span class="text-xs font-extrabold uppercase text-pb-magenta">Skincare · 2 min</span>
+          <h4 class="mt-2 font-bold text-lg text-pb-wine">¿Por qué no necesitas 10 pasos?</h4>
+          <p class="mt-2 text-sm text-slate-600">Limpiador suave + activo objetivo + protector solar resuelven el 80% de
+            las necesidades de la piel.</p>
+          <button type="button" onclick="openArticleModal(0)"
+            class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-pb-magenta hover:underline">Leer cápsula
+            →</button>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-pb-wine/10 hover:border-pb-magenta transition-colors">
+          <span class="text-xs font-extrabold uppercase text-pb-magenta">Capilar · 2 min</span>
+          <h4 class="mt-2 font-bold text-lg text-pb-wine">Hidratación vs. Nutrición vs. Reconstrucción</h4>
+          <p class="mt-2 text-sm text-slate-600">Aprende a identificar qué pide tu fibra capilar antes de comprar otra
+            mascarilla.</p>
+          <button type="button" onclick="openArticleModal(1)"
+            class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-pb-magenta hover:underline">Leer cápsula
+            →</button>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-pb-wine/10 hover:border-pb-magenta transition-colors">
+          <span class="text-xs font-extrabold uppercase text-pb-magenta">Maquillaje · 2 min</span>
+          <h4 class="mt-2 font-bold text-lg text-pb-wine">Maquillaje no comedogénico en clima húmedo</h4>
+          <p class="mt-2 text-sm text-slate-600">Cómo lograr acabado luminoso y duradero en Caracas sin obstruir tus
+            poros.</p>
+          <button type="button" onclick="openArticleModal(2)"
+            class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-pb-magenta hover:underline">Leer cápsula
+            →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA DE CONSULTA RÁPIDA PRIMER (3 PASOS) -->
+  <section id="consulta" class="py-10 sm:py-12 lg:py-14 bg-pb-wine-dark text-white scroll-mt-16 sm:scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full bg-pb-yellow text-pb-wine-dark text-xs font-extrabold uppercase tracking-widest">Diagnóstico
+          Interactivo</span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-pb-gold">Consulta Rápida PRIMER</h2>
+        <p class="mt-2 text-white/85">Responde 3 preguntas rápidas y recibe tu recomendación de activos y productos al
+          instante.</p>
+      </div>
+
+      <div class="mt-7 sm:mt-8 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <!-- Progreso -->
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-6">
+          <span id="stepIndicator" class="text-pb-magenta">Paso 1 de 3</span>
+          <div class="flex gap-2">
+            <span id="dot1" class="w-8 h-2 rounded-full bg-pb-magenta"></span>
+            <span id="dot2" class="w-8 h-2 rounded-full bg-slate-200"></span>
+            <span id="dot3" class="w-8 h-2 rounded-full bg-slate-200"></span>
+          </div>
+        </div>
+
+        <!-- Paso 1 -->
+        <div id="quizStep1">
+          <h3 class="font-serif text-2xl font-bold text-pb-wine">1. ¿Qué área deseas priorizar hoy?</h3>
+          <div class="mt-5 grid sm:grid-cols-3 gap-4">
+            <button type="button" onclick="selectQuizStep(1, 'skincare')"
+              class="p-5 rounded-2xl border-2 border-pb-wine/15 hover:border-pb-magenta hover:bg-pb-cream text-left transition-all">
+              <p class="font-bold text-pb-wine text-lg">Skincare</p>
+              <p class="text-xs text-slate-600 mt-1">Piel grasa, manchas, deshidratación o barrera sensible.</p>
+            </button>
+            <button type="button" onclick="selectQuizStep(1, 'capilar')"
+              class="p-5 rounded-2xl border-2 border-pb-wine/15 hover:border-pb-magenta hover:bg-pb-cream text-left transition-all">
+              <p class="font-bold text-pb-wine text-lg">Cuidado Capilar</p>
+              <p class="text-xs text-slate-600 mt-1">Caída, frizz, puntas secas o daño por calor/tinte.</p>
+            </button>
+            <button type="button" onclick="selectQuizStep(1, 'maquillaje')"
+              class="p-5 rounded-2xl border-2 border-pb-wine/15 hover:border-pb-magenta hover:bg-pb-cream text-left transition-all">
+              <p class="font-bold text-pb-wine text-lg">Maquillaje</p>
+              <p class="text-xs text-slate-600 mt-1">Cobertura ligera, control brillo y fórmulas seguras.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div id="quizStep2" class="hidden">
+          <h3 class="font-serif text-2xl font-bold text-pb-wine">2. ¿Cuál es tu necesidad principal?</h3>
+          <div id="step2Options" class="mt-5 grid sm:grid-cols-2 gap-4"></div>
+          <button type="button" onclick="goToQuizStep(1)"
+            class="mt-5 text-xs font-bold text-slate-500 hover:text-pb-wine">← Volver al paso 1</button>
+        </div>
+
+        <!-- Paso 3 -->
+        <div id="quizStep3" class="hidden">
+          <h3 class="font-serif text-2xl font-bold text-pb-wine">3. ¿Qué tipo de inversión prefieres hoy?</h3>
+          <div class="mt-5 grid sm:grid-cols-2 gap-4">
+            <button type="button" onclick="selectQuizStep(3, 'esencial')"
+              class="p-5 rounded-2xl border-2 border-pb-wine/15 hover:border-pb-magenta hover:bg-pb-cream text-left transition-all">
+              <span class="px-2.5 py-0.5 rounded-full bg-pb-yellow text-pb-wine-dark text-[11px] font-extrabold">80%
+                Esenciales</span>
+              <p class="mt-2 font-bold text-pb-wine text-lg">Rutina Base Efectiva</p>
+              <p class="text-xs text-slate-600 mt-1">Máxima eficacia diaria con presupuesto optimizado.</p>
+            </button>
+            <button type="button" onclick="selectQuizStep(3, 'innovacion')"
+              class="p-5 rounded-2xl border-2 border-pb-wine/15 hover:border-pb-magenta hover:bg-pb-cream text-left transition-all">
+              <span class="px-2.5 py-0.5 rounded-full bg-pb-magenta text-white text-[11px] font-extrabold">20%
+                Innovación</span>
+              <p class="mt-2 font-bold text-pb-wine text-lg">Tratamiento Potenciado</p>
+              <p class="text-xs text-slate-600 mt-1">Activos de tendencia y resultados acelerados.</p>
+            </button>
+          </div>
+          <button type="button" onclick="goToQuizStep(2)"
+            class="mt-5 text-xs font-bold text-slate-500 hover:text-pb-wine">← Volver al paso 2</button>
+        </div>
+
+        <!-- Resultado del Diagnóstico -->
+        <div id="quizResult" class="hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-pb-magenta">Tu Fórmula PRIMER</span>
+              <h3 id="resultTitle" class="font-serif text-2xl font-bold text-pb-wine"></h3>
+            </div>
+            <button type="button" onclick="resetQuiz()"
+              class="text-xs font-bold text-pb-wine underline self-start sm:self-center">Repetir diagnóstico</button>
+          </div>
+
+          <div class="mt-5 p-4 rounded-2xl bg-pb-cream border border-pb-wine/15">
+            <p class="text-xs font-extrabold uppercase text-pb-wine">Activos clave recomendados:</p>
+            <p id="resultActives" class="mt-1 text-sm sm:text-base font-bold text-slate-800"></p>
+            <p id="resultAdvice" class="mt-2 text-sm text-slate-600"></p>
+          </div>
+
+          <div id="resultProducts" class="mt-5 grid sm:grid-cols-2 gap-4"></div>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a id="quizWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white font-extrabold py-3.5 px-6 rounded-xl text-sm transition-colors shadow-md">
+              Enviar mi diagnóstico por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISÍTANOS EN NUESTRA TAQUILLA Y TIENDA -->
+  <section id="visitanos" class="py-10 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 sm:scroll-mt-20">
+    <div class="text-center max-w-3xl mx-auto">
+      <span
+        class="inline-block px-3.5 py-1 rounded-full bg-pb-magenta/10 text-pb-wine text-xs font-extrabold uppercase tracking-widest">Experiencia
+        Física · Caracas</span>
+      <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-pb-wine">Visítanos en nuestra Taquilla y Tienda
+      </h2>
+      <p class="mt-2.5 text-slate-600">
+        Conoce nuestra proyección de espacio físico en Chacaíto: retiro express, prueba de texturas y asesoría
+        personalizada PRIMER.
+      </p>
+    </div>
+
+    <!-- Pestañas interactivas -->
+    <div
+      class="mt-6 sm:mt-7 flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-1.5">
+      <button type="button" onclick="setSpaceTab('taquilla')" id="tab-taquilla"
+        class="space-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-pb-wine text-white shadow-md">
+        Taquilla Express (Chacaíto)
+      </button>
+      <button type="button" onclick="setSpaceTab('tienda')" id="tab-tienda"
+        class="space-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-pb-wine border border-pb-wine/20 hover:border-pb-magenta">
+        Tienda Experiencia (Proyección)
+      </button>
+      <button type="button" onclick="setSpaceTab('equipo')" id="tab-equipo"
+        class="space-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-pb-wine border border-pb-wine/20 hover:border-pb-magenta">
+        Asesoría &amp; Equipo
+      </button>
+    </div>
+
+    <!-- Contenedor Visor 16:9 + Panel Operativo -->
+    <div class="mt-6 grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <!-- Visor 16:9 Inteligente -->
+      <div class="lg:col-span-7 flex flex-col">
+        <div
+          class="relative aspect-video w-full rounded-3xl overflow-hidden bg-pb-wine-dark border border-pb-wine/15 shadow-lg group">
+          <!-- Imagen real desde ./assets/ o previsualización local -->
+          <img id="spacePreviewImg" src="./assets/imagenes/taquilla-kiosko.jpeg"
+            alt="Proyección física de Punto Belleza"
+            class="w-full h-full object-cover transition-opacity duration-300" />
+          <!-- Respaldo SVG automático si aún no existen los archivos en ./assets/ -->
+          <div id="spaceFallbackSvg" class="hidden absolute inset-0 w-full h-full"></div>
+
+          <!-- Etiqueta superior -->
+          <div
+            class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2 pointer-events-none">
+            <span id="spaceBadge"
+              class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-pb-wine-dark/90 backdrop-blur-md text-pb-yellow text-[11px] sm:text-xs font-extrabold tracking-wide shadow">
+              Taquilla Express · 3m Frente
+            </span>
+          </div>
+
+          <!-- Botón para previsualizar foto local descargada -->
+          <div class="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4">
+            <label for="localPhotoInput"
+              class="cursor-pointer inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/95 hover:bg-pb-yellow text-pb-wine-dark text-[11px] sm:text-xs font-extrabold shadow-lg transition-colors">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Previsualizar foto local
+            </label>
+            <input id="localPhotoInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+        <!-- Galería de miniaturas (visible en pestaña Asesoría & Equipo) -->
+        <div id="spaceGalleryBar" class="hidden mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+          aria-label="Galería de uniformes del equipo"></div>
+        <p id="spaceCaption" class="mt-3 text-xs sm:text-sm text-slate-600 px-1"></p>
+      </div>
+
+      <!-- Panel Operativo y Conversión -->
+      <div
+        class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-pb-wine/15 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pb-magenta">Información de Visita</span>
+          <h3 id="spacePanelTitle" class="mt-1 font-serif text-2xl font-bold text-pb-wine">Taquilla Express Chacaíto
+          </h3>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-700">
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-xl bg-pb-wine/10 text-pb-wine flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-bold text-pb-wine">Ubicación</p>
+                <p class="text-slate-600">Chacaíto, Caracas (Zona comercial de fácil acceso en Metro y vehículo).</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-xl bg-pb-wine/10 text-pb-wine flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-bold text-pb-wine">Horario de Atención</p>
+                <p class="text-slate-600">Lunes a Sábado · 9:00 AM – 6:30 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-pb-wine mb-3">Beneficios en sitio</p>
+            <ul id="spaceBenefits" class="space-y-2 text-sm text-slate-600"></ul>
+          </div>
+        </div>
+
+        <div class="mt-7 grid sm:grid-cols-2 gap-3">
+          <a id="visitWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-pb-magenta hover:bg-pb-wine text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors shadow-sm">
+            Agendar / Retirar
+          </a>
+          <a id="visitMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-pb-cream hover:bg-pb-yellow/40 text-pb-wine border border-pb-wine/20 font-bold py-3 px-4 rounded-xl text-sm transition-colors">
+            Abrir Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIDAD & EMPAQUE: 4 OPCIONES DE BOLSAS Y KIT DE IMPRENTA -->
+  <section id="empaque" class="py-10 sm:py-12 lg:py-14 bg-white border-t border-pb-wine/10 scroll-mt-16 sm:scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full bg-pb-yellow text-pb-wine-dark text-xs font-extrabold uppercase tracking-widest">
+          Identidad &amp; Empaque · 4 Opciones
+        </span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-pb-wine">
+          Bolsas Diseñadas para Cada Ocasión y Evento
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Cuatro formatos coherentes con nuestra regla cromática 60-30-10 para activar según el tipo de compra:
+          piso de venta diario, delivery sellado en Caracas, regalos especiales o campañas de fidelización.
+        </p>
+      </div>
+
+      <!-- Pestañas de selección rápida -->
+      <div
+        class="mt-6 sm:mt-7 flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1.5"
+        role="tablist" aria-label="Opciones de bolsas y empaques">
+        <button type="button" onclick="setPackagingOption('lookbook')" id="pack-tab-lookbook" role="tab"
+          aria-selected="true"
+          class="pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-wine text-white shadow-md">
+          Lookbook (1–3)
+        </button>
+        <button type="button" onclick="setPackagingOption('opcion1')" id="pack-tab-opcion1" role="tab"
+          aria-selected="false"
+          class="pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-cream text-pb-wine border border-pb-wine/20 hover:border-pb-magenta">
+          1. Boutique Vino
+        </button>
+        <button type="button" onclick="setPackagingOption('opcion2')" id="pack-tab-opcion2" role="tab"
+          aria-selected="false"
+          class="pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-cream text-pb-wine border border-pb-wine/20 hover:border-pb-magenta">
+          2. Ciencia Pop (S/M/L)
+        </button>
+        <button type="button" onclick="setPackagingOption('opcion3')" id="pack-tab-opcion3" role="tab"
+          aria-selected="false"
+          class="pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-cream text-pb-wine border border-pb-wine/20 hover:border-pb-magenta">
+          3. Kraft Delivery + QR
+        </button>
+        <button type="button" onclick="setPackagingOption('opcion4')" id="pack-tab-opcion4" role="tab"
+          aria-selected="false"
+          class="pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-cream text-pb-wine border border-pb-wine/20 hover:border-pb-magenta">
+          4. Tote Bag Eventos
+        </button>
+      </div>
+
+      <!-- Visor interactivo + Ficha de ocasión y acabados -->
+      <div class="mt-6 grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <!-- Visor visual + miniaturas -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div
+            class="relative aspect-[16/10] sm:aspect-video w-full rounded-3xl overflow-hidden bg-pb-cream border border-pb-wine/15 shadow-lg">
+            <img id="packPreviewImg" src="./assets/imagenes/bolsas-lookbook-opciones1-2-3.jpg"
+              alt="Lookbook de bolsas Punto Belleza"
+              class="w-full h-full object-cover transition-opacity duration-300" />
+            <div id="packFallbackSvg" class="hidden absolute inset-0 w-full h-full"></div>
+            <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <span id="packBadge"
+                class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-pb-wine-dark/90 backdrop-blur-md text-pb-yellow text-[11px] sm:text-xs font-extrabold tracking-wide shadow">
+                Lookbook Comparativo · Opciones 1, 2 y 3
+              </span>
+              <span id="packEventTag"
+                class="px-3 py-1 rounded-full bg-pb-magenta text-white text-[11px] font-extrabold shadow">
+                Sistema Completo 80/20
+              </span>
+            </div>
+          </div>
+
+          <!-- Galería de miniaturas rápidas -->
+          <div id="packThumbBar" class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+            aria-label="Vistas del sistema de empaques"></div>
+          <p id="packCaption" class="mt-3 text-xs sm:text-sm text-slate-600 px-1 leading-relaxed"></p>
+        </div>
+
+        <!-- Panel de ficha de ocasión y arte técnico -->
+        <div
+          class="lg:col-span-5 bg-pb-cream rounded-3xl p-6 sm:p-8 border border-pb-wine/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <span id="packKicker" class="text-xs font-extrabold uppercase tracking-widest text-pb-magenta">
+              Sistema de Empaques Punto Belleza
+            </span>
+            <h3 id="packTitle" class="mt-1 font-serif text-2xl font-bold text-pb-wine leading-snug">
+              4 Formatos para Diario, Delivery y Eventos
+            </h3>
+            <p id="packSummary" class="mt-3 text-sm text-slate-700 leading-relaxed"></p>
+
+            <div class="mt-5 p-4 rounded-2xl bg-white border border-pb-wine/10 space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-pb-wine">Cuándo usarla / Evento especial</p>
+                <p id="packOccasion" class="mt-0.5 text-slate-700 font-semibold"></p>
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-pb-wine">Material, asas y acabado</p>
+                <p id="packMaterial" class="mt-0.5 text-slate-600"></p>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-pb-wine mb-2.5">Ventajas operativas</p>
+              <ul id="packHighlights" class="space-y-2 text-sm text-slate-700"></ul>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-pb-wine/10 flex flex-col sm:flex-row gap-2.5">
+            <a id="packPrintFileBtn" href="./assets/imprenta/troqueles-bolsa-M-220x260x100mm-imprenta.pdf"
+              target="_blank" rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-pb-wine hover:bg-pb-magenta text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow-sm text-center">
+              Ver Troquel / Arte Plano
+            </a>
+            <a href="./assets/docs/Proyeccion-de-empaques-bolsas.pdf" target="_blank" rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow-sm text-center">
+              Catálogo Empaques (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila inferior: Tallas S/M/L + Centro de Descargas Listas para Imprenta -->
+      <div class="mt-8 grid lg:grid-cols-12 gap-6">
+        <!-- Guía de tallas S / M / L -->
+        <div class="lg:col-span-5 bg-pb-cream rounded-3xl p-6 border border-pb-wine/15">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-xl font-bold text-pb-wine">Tallas Estándar S / M / L</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-pb-wine/10 text-pb-wine text-[11px] font-extrabold">Ancho × Alto × Fuelle</span>
+          </div>
+          <div class="mt-4 space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-white border border-pb-wine/10 flex items-start justify-between gap-3">
+              <div>
+                <p class="font-extrabold text-pb-wine">Talla S · Maquillaje &amp; Serums</p>
+                <p class="text-slate-600 mt-0.5">Labiales, tintas, 1–2 goteros o protector solar.</p>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-lg bg-pb-yellow text-pb-wine-dark font-extrabold text-xs">15×18×8 cm</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-pb-magenta/30 flex items-start justify-between gap-3">
+              <div>
+                <p class="font-extrabold text-pb-wine">Talla M · Rutina Skincare (Troquel 1:1)</p>
+                <p class="text-slate-600 mt-0.5">Rutina completa de 3–5 pasos · Base doble reforzada.</p>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-lg bg-pb-magenta text-white font-extrabold text-xs">22×26×10 cm</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-pb-wine/10 flex items-start justify-between gap-3">
+              <div>
+                <p class="font-extrabold text-pb-wine">Talla L · Capilar &amp; Combos</p>
+                <p class="text-slate-600 mt-0.5">Shampoos 500 ml–1 L, mascarillas y kits de regalo.</p>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-lg bg-pb-wine text-white font-extrabold text-xs">30×35×12 cm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kit Listo para Imprenta: Troqueles + Sticker Sello QR -->
+        <div class="lg:col-span-7 bg-pb-wine-dark text-white rounded-3xl p-6 sm:p-7 border border-pb-gold/30 flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-pb-yellow text-pb-wine-dark text-[11px] font-extrabold uppercase tracking-wider">
+                Archivos de Imprenta · Escala Real 1:1
+              </span>
+              <h3 class="mt-2.5 font-serif text-2xl font-bold text-pb-gold">
+                Troqueles Planos &amp; Sticker Sello de Seguridad QR
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-white/85 leading-relaxed">
+                Incluye líneas técnicas de corte, hendido/doblez y sangrado de 3 mm, referencias CMYK y el
+                <strong>código QR real escaneable</strong> hacia tu WhatsApp oficial (<strong>+58 412-7889545</strong>) para Consulta PRIMER.
+              </p>
+            </div>
+            <!-- Mini vista previa en vivo del sticker SVG vectorial -->
+            <a href="./assets/imprenta/sticker-sello-seguridad-qr-50x120mm.svg" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 self-center sm:self-start bg-white rounded-2xl p-2 shadow-lg hover:scale-105 transition-transform"
+              title="Abrir Sticker Sello de Seguridad QR vectorial (50 × 120 mm)">
+              <img src="./assets/imprenta/sticker-sello-seguridad-qr-50x120mm.svg"
+                alt="Vista previa del Sticker Sello de Seguridad con QR hacia WhatsApp Punto Belleza"
+                class="w-24 sm:w-28 h-auto rounded-lg" loading="lazy" />
+            </a>
+          </div>
+
+          <div class="mt-5 grid sm:grid-cols-3 gap-2.5">
+            <a href="./assets/docs/Proyeccion-de-empaques-bolsas.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold text-xs transition-colors text-center">
+              PDF Proyección Empaques
+            </a>
+            <a href="./assets/imprenta/troqueles-bolsa-M-220x260x100mm-imprenta.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-pb-magenta hover:bg-[#c40075] text-white font-bold text-xs transition-colors text-center">
+              PDF Troqueles Bolsa M
+            </a>
+            <a href="./assets/imprenta/sticker-sello-seguridad-qr-pliego-A4.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-pb-cream text-pb-wine-dark font-extrabold text-xs transition-colors text-center">
+              PDF Pliego A4 Sticker QR
+            </a>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-white/15">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-pb-gold mb-2">
+              Vectoriales editables (.SVG escala 1:1 en mm para Illustrator / CorelDRAW):
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="./assets/imprenta/troquel-bolsa-M-opcion1-boutique-vino.svg" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors">
+                Troquel Opción 1 (Vino).svg
+              </a>
+              <a href="./assets/imprenta/troquel-bolsa-M-opcion2-ciencia-pop.svg" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors">
+                Troquel Opción 2 (Pop + QR).svg
+              </a>
+              <a href="./assets/imprenta/troquel-bolsa-M-opcion3-kraft-express.svg" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors">
+                Troquel Opción 3 (Kraft 1 Tinta).svg
+              </a>
+              <a href="./assets/imprenta/sticker-sello-seguridad-qr-50x120mm.svg" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-pb-yellow/20 hover:bg-pb-yellow/30 text-pb-yellow font-bold transition-colors">
+                Sticker Sello QR 50×120mm.svg
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES (PAGOS, ENVÍOS Y CURADURÍA) -->
+  <section id="faq" class="py-10 sm:py-12 lg:py-14 bg-white border-t border-pb-wine/10 scroll-mt-16 sm:scroll-mt-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full bg-pb-yellow text-pb-wine-dark text-xs font-extrabold uppercase tracking-widest">
+          Resuelve tus dudas
+        </span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-pb-wine">Preguntas Frecuentes</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">
+          Claridad total sobre nuestros métodos de pago, entregas en Caracas, envíos nacionales y asesoría por activos.
+        </p>
+      </div>
+
+      <div class="mt-7 sm:mt-8 space-y-3" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="rounded-2xl border border-pb-wine/15 bg-pb-cream overflow-hidden">
+          <button type="button"
+            class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-pb-wine/5 transition-colors"
+            aria-expanded="true" aria-controls="faq-panel-1">
+            <span class="font-bold text-sm sm:text-base text-pb-wine">¿Qué métodos de pago aceptan?</span>
+            <svg class="faq-icon w-5 h-5 text-pb-magenta shrink-0 transition-transform duration-200 rotate-180"
+              fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-panel-1"
+            class="faq-panel px-5 pb-4 text-sm text-slate-700 leading-relaxed border-t border-pb-wine/10 pt-3">
+            Aceptamos <strong>Pago Móvil</strong>, <strong>Transferencia bancaria</strong>, <strong>Zelle</strong>,
+            <strong>Binance Pay</strong> y <strong>divisas en efectivo</strong> (para retiro en taquilla o delivery en
+            Caracas). Además, <span
+              class="inline-block px-2 py-0.5 rounded-full bg-pb-yellow text-pb-wine-dark text-xs font-extrabold">pronto
+              con Cashea</span> para que puedas financiar tus rutinas en cuotas.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="rounded-2xl border border-pb-wine/15 bg-pb-cream overflow-hidden">
+          <button type="button"
+            class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-pb-wine/5 transition-colors"
+            aria-expanded="false" aria-controls="faq-panel-2">
+            <span class="font-bold text-sm sm:text-base text-pb-wine">¿Cómo funcionan el retiro en Chacaíto, delivery en
+              Caracas y envíos nacionales?</span>
+            <svg class="faq-icon w-5 h-5 text-pb-magenta shrink-0 transition-transform duration-200" fill="none"
+              stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-panel-2"
+            class="faq-panel hidden px-5 pb-4 text-sm text-slate-700 leading-relaxed border-t border-pb-wine/10 pt-3">
+            Puedes elegir la opción más cómoda directo desde tu carrito antes de ir a WhatsApp: <strong>Retiro express
+              sin colas</strong> en nuestra Taquilla de Chacaíto (Lun–Sáb, 9:00 AM a 6:30 PM), <strong>Delivery en
+              Caracas</strong> (tarifa según zona) o <strong>Envío Nacional</strong> a cualquier ciudad del país por
+            <strong>MRW, Zoom o Tealca</strong>.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="rounded-2xl border border-pb-wine/15 bg-pb-cream overflow-hidden">
+          <button type="button"
+            class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-pb-wine/5 transition-colors"
+            aria-expanded="false" aria-controls="faq-panel-3">
+            <span class="font-bold text-sm sm:text-base text-pb-wine">¿Los productos son 100% originales y cómo los
+              seleccionan?</span>
+            <svg class="faq-icon w-5 h-5 text-pb-magenta shrink-0 transition-transform duration-200" fill="none"
+              stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-panel-3"
+            class="faq-panel hidden px-5 pb-4 text-sm text-slate-700 leading-relaxed border-t border-pb-wine/10 pt-3">
+            Sí, garantizamos <strong>100% originalidad</strong> en cada producto. Nuestro equipo aplica la
+            <strong>curaduría por activos y Regla 80/20</strong>: elegimos fórmulas por su concentración real
+            (Niacinamida, Ceramidas, Ácido Hialurónico, Romero, Péptidos) y relación calidad-precio, nunca por modas
+            pasajeras.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="rounded-2xl border border-pb-wine/15 bg-pb-cream overflow-hidden">
+          <button type="button"
+            class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-pb-wine/5 transition-colors"
+            aria-expanded="false" aria-controls="faq-panel-4">
+            <span class="font-bold text-sm sm:text-base text-pb-wine">¿Qué hago si no sé qué activo necesita mi piel o
+              cabello?</span>
+            <svg class="faq-icon w-5 h-5 text-pb-magenta shrink-0 transition-transform duration-200" fill="none"
+              stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-panel-4"
+            class="faq-panel hidden px-5 pb-4 text-sm text-slate-700 leading-relaxed border-t border-pb-wine/10 pt-3">
+            Haz nuestra <a href="#consulta" class="font-bold text-pb-magenta underline hover:text-pb-wine">Consulta
+              Rápida PRIMER</a> en menos de 2 minutos para recibir tus activos recomendados, o escríbenos al WhatsApp
+            para recibir asesoría gratuita ajustada a tu rutina y presupuesto.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="rounded-2xl border border-pb-wine/15 bg-pb-cream overflow-hidden">
+          <button type="button"
+            class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-pb-wine/5 transition-colors"
+            aria-expanded="false" aria-controls="faq-panel-5">
+            <span class="font-bold text-sm sm:text-base text-pb-wine">¿Cómo recibo las guías o masterclass de PRIMER
+              Digital?</span>
+            <svg class="faq-icon w-5 h-5 text-pb-magenta shrink-0 transition-transform duration-200" fill="none"
+              stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-panel-5"
+            class="faq-panel hidden px-5 pb-4 text-sm text-slate-700 leading-relaxed border-t border-pb-wine/10 pt-3">
+            Agrégalos a tu carrito igual que cualquier producto y confírmalos por WhatsApp. Una vez verificado tu pago,
+            te enviamos el enlace de descarga o acceso digital al instante por chat y correo electrónico.
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mt-6 p-5 sm:p-6 rounded-2xl bg-pb-wine-dark text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <p class="font-serif text-lg sm:text-xl font-bold text-pb-gold">¿Tienes otra duda antes de pedir?</p>
+          <p class="text-xs sm:text-sm text-white/85 mt-0.5">Nuestro equipo responde directo por WhatsApp para
+            asesorarte sin compromiso.</p>
+        </div>
+        <a id="faqWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold text-sm transition-colors shadow-md shrink-0">
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (Deep Wine Burgundy #9E005F) -->
+  <footer class="bg-pb-wine text-white pt-10 pb-24 md:pb-10 border-t-4 border-pb-yellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3">
+            <img src="./assets/imagenes/marca/isotipo-punto-belleza-vino.svg" alt="" width="40" height="48"
+              class="w-10 h-12 shrink-0 object-contain" aria-hidden="true" />
+            <div>
+              <span class="block font-serif text-xl font-bold text-pb-gold tracking-wider">PUNTO BELLEZA</span>
+              <span class="block text-xs text-white/90">Tu piel, tu corona.</span>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-white/85 max-w-sm leading-relaxed">
+            Conectando la Ciencia con tu Piel y tu Bolsillo. Curaduría cosmética accesible basada en ingredientes
+            activos reales en Caracas, Venezuela.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-widest text-pb-yellow mb-4">Navegación</h4>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li><a href="#concepto" class="hover:text-pb-yellow transition-colors">El Concepto</a></li>
+            <li><a href="#catalogo" class="hover:text-pb-yellow transition-colors">Catálogo Inteligente</a></li>
+            <li><a href="#primer-digital" class="hover:text-pb-yellow transition-colors">PRIMER Digital</a></li>
+            <li><a href="#consulta" class="hover:text-pb-yellow transition-colors">Consulta Rápida</a></li>
+            <li><a href="#visitanos" class="hover:text-pb-yellow transition-colors">Visítanos (Chacaíto)</a></li>
+            <li><a href="#empaque" class="hover:text-pb-yellow transition-colors">Identidad &amp; Empaque</a></li>
+            <li><a href="#faq" class="hover:text-pb-yellow transition-colors">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-widest text-pb-yellow mb-4">Contacto Directo</h4>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li>WhatsApp: <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="font-bold text-pb-yellow hover:underline">+58 412-7889545</a></li>
+            <li>Instagram: <strong class="text-white">@puntobelleza.ve</strong></li>
+            <li>Taquilla: Chacaíto, Caracas</li>
+            <li>Horario: Lun – Sáb · 9:00 AM a 6:30 PM</li>
+            <li class="pt-1 text-xs text-white/90">Pagos: Pago Móvil · Transferencia · Zelle · Binance · Divisas · <span
+                class="text-pb-yellow font-bold">Pronto con Cashea</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/90">
+        <p>© <span id="currentYear"></span> PUNTO BELLEZA. Todos los derechos reservados.</p>
+        <p>Curaduría por Activos · Modelo Digital &amp; Físico</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA INFERIOR FIJA DE CARRITO (SOLO MÓVIL CUANDO HAY PRODUCTOS) -->
+  <div id="mobileCartBar"
+    class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-pb-wine-dark/95 backdrop-blur-md text-white border-t border-pb-gold/30 px-4 py-3 shadow-2xl">
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-pb-gold leading-none">Tu pedido listo</p>
+        <p class="mt-1 text-sm font-extrabold leading-tight truncate">
+          <span id="mobileCartCount">0 productos</span> · <span id="mobileCartTotal" class="text-pb-yellow">$0.00</span>
+        </p>
+      </div>
+      <button type="button" onclick="openCart()"
+        class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-pb-magenta hover:bg-[#c00073] text-white text-xs font-extrabold shadow-md transition-colors">
+        <span>Ver pedido</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP PERMANENTE -->
+  <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+    aria-label="Asesoría inmediata por WhatsApp"
+    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 bg-[#15803D] hover:bg-[#166534] text-white font-bold px-3.5 py-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl ring-2 ring-white/85 transition-all hover:scale-105 focus:outline-none focus:ring-4 focus:ring-pb-yellow">
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.339a9.978 9.978 0 004.925 1.298h.004c5.524 0 10.02-4.496 10.02-10.021 0-2.677-1.042-5.194-2.936-7.087A9.958 9.958 0 0012.031 2zm5.844 14.21c-.246.692-1.44 1.324-1.994 1.404-.504.073-1.158.104-1.87-.122-.43-.136-.982-.32-1.693-.627-2.978-1.286-4.922-4.294-5.07-4.492-.149-.198-1.21-1.61-1.21-3.071 0-1.461.765-2.18 1.037-2.477.272-.297.594-.371.792-.371.198 0 .396.002.569.01.183.009.428-.069.669.511.247.594.841 2.055.915 2.203.074.149.124.322.025.52-.099.198-.149.322-.297.495-.148.173-.312.387-.445.52-.149.148-.304.309-.13.606.173.297.771 1.272 1.656 2.061 1.137 1.014 2.096 1.328 2.393 1.477.297.148.47.124.644-.074.173-.198.742-.866.94-1.163.198-.297.396-.248.668-.149.272.099 1.733.817 2.03.966.297.148.495.222.569.346.074.124.074.718-.172 1.41z" />
+    </svg>
+    <span class="hidden sm:inline text-sm">Asesoría WhatsApp</span>
+  </a>
+
+  <!-- DRAWER CARRITO DE COMPRAS -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm"></div>
+  <aside id="cartDrawer"
+    class="fixed top-0 right-0 z-50 h-full max-h-[100dvh] w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 sm:p-5 bg-pb-wine text-white flex items-center justify-between shrink-0">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-pb-gold">Tu Pedido · Punto Belleza</h3>
+        <p class="text-xs text-white/85">Cierre rápido y asesoría por WhatsApp</p>
+      </div>
+      <button id="closeCartBtn" type="button" class="p-2 rounded-lg hover:bg-white/10 transition-colors"
+        aria-label="Cerrar carrito">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cuerpo desplazable: ítems + preferencias de entrega y pago -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+      <div id="cartItemsContainer" class="space-y-3"></div>
+
+      <!-- Selector de Entrega y Pago (visible cuando hay ítems) -->
+      <div id="cartCheckoutOptions" class="hidden pt-4 border-t border-pb-wine/15 space-y-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-pb-wine mb-2">1. Modalidad de entrega</p>
+          <div class="grid grid-cols-1 gap-2" role="radiogroup" aria-label="Modalidad de entrega">
+            <button type="button" data-delivery="Retiro en Taquilla Chacaíto"
+              onclick="setDeliveryMethod('Retiro en Taquilla Chacaíto')"
+              class="delivery-option w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs font-bold transition-all">
+              Retiro en Taquilla Chacaíto (Caracas)
+            </button>
+            <button type="button" data-delivery="Delivery en Caracas" onclick="setDeliveryMethod('Delivery en Caracas')"
+              class="delivery-option w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs font-bold transition-all">
+              Delivery en Caracas (según zona)
+            </button>
+            <button type="button" data-delivery="Envío Nacional (MRW / Zoom / Tealca)"
+              onclick="setDeliveryMethod('Envío Nacional (MRW / Zoom / Tealca)')"
+              class="delivery-option w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs font-bold transition-all">
+              Envío Nacional (MRW / Zoom / Tealca)
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="cartPaymentMethod"
+            class="block text-xs font-extrabold uppercase tracking-wider text-pb-wine mb-1.5">
+            2. Método de pago preferido
+          </label>
+          <select id="cartPaymentMethod"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-pb-wine/20 bg-pb-cream text-slate-900 font-semibold text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-pb-magenta">
+            <option value="Pago Móvil">Pago Móvil</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Zelle">Zelle</option>
+            <option value="Binance Pay">Binance Pay</option>
+            <option value="Divisas en efectivo">Divisas en efectivo</option>
+          </select>
+          <p class="mt-1.5 text-[11px] font-semibold text-pb-wine flex items-center gap-1.5">
+            <span
+              class="px-2 py-0.5 rounded bg-pb-yellow text-pb-wine-dark font-extrabold text-[11px] uppercase">Pronto</span>
+            <span>Financiamiento disponible con Cashea</span>
+          </p>
+        </div>
+
+        <div>
+          <label for="cartDeliveryNote"
+            class="block text-xs font-extrabold uppercase tracking-wider text-pb-wine mb-1.5">
+            3. Nombre o zona / agencia (opcional)
+          </label>
+          <input id="cartDeliveryNote" type="text" maxlength="120" placeholder="Ej. María · Altamira / MRW Valencia"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-pb-wine/20 bg-pb-cream text-slate-900 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-pb-magenta" />
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-5 border-t border-slate-200 bg-pb-cream space-y-3 shrink-0">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span class="block text-xs font-bold text-slate-600 uppercase tracking-wide">Total estimado</span>
+          <span id="cartTotal" class="text-2xl font-extrabold text-pb-wine">$0.00</span>
+        </div>
+        <button id="clearCartBtn" type="button" onclick="clearCart()"
+          class="hidden px-3 py-1.5 rounded-lg border border-pb-wine/20 text-xs font-bold text-pb-wine hover:bg-pb-wine/10 transition-colors">
+          Vaciar pedido
+        </button>
+      </div>
+      <button id="checkoutWhatsappBtn" type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-[#15803D] hover:bg-[#166534] disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm transition-colors shadow-md flex items-center justify-center gap-2">
+        Finalizar Pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL CÁPSULAS EDUCATIVAS -->
+  <div id="articleModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeArticleModal()"
+        class="absolute top-4 right-4 p-2 rounded-full text-slate-500 hover:text-pb-wine hover:bg-pb-wine/10"
+        aria-label="Cerrar cápsula">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span id="modalTag" class="text-xs font-extrabold uppercase tracking-wider text-pb-magenta"></span>
+      <h3 id="modalTitle" class="mt-2 font-serif text-2xl font-bold text-pb-wine"></h3>
+      <div id="modalBody" class="mt-4 text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span>Sello Educativo · <strong>Punto Belleza</strong></span>
+        <button type="button" onclick="closeArticleModal()"
+          class="px-4 py-2 rounded-lg bg-pb-wine text-white font-bold">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FICHA RÁPIDA DE PRODUCTO (ACTIVO Y USO) -->
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl relative">
+      <div
+        class="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-pb-wine-dark overflow-hidden border-b border-pb-wine/10">
+        <img id="pmImg" src="" alt="" class="w-full h-full object-cover" />
+        <div id="pmFallbackSvg" class="hidden w-full h-full"></div>
+        <div class="absolute top-3 left-3 right-14 flex flex-wrap items-center gap-2 pointer-events-none">
+          <span id="pmZone"
+            class="px-3 py-1 rounded-full bg-white/95 text-pb-wine text-xs font-bold uppercase shadow-sm"></span>
+          <span id="pmRatio" class="px-3 py-1 rounded-full text-xs font-extrabold shadow-sm"></span>
+        </div>
+        <button type="button" onclick="closeProductModal()"
+          class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 hover:bg-pb-yellow text-pb-wine-dark flex items-center justify-center shadow-md transition-colors"
+          aria-label="Cerrar ficha de producto">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="pmTitle" class="font-serif text-xl sm:text-2xl font-bold text-pb-wine leading-snug"></h3>
+          <span id="pmPrice" class="text-2xl font-extrabold text-pb-wine shrink-0"></span>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span id="pmActive"
+            class="inline-block text-xs font-bold text-pb-magenta bg-pb-cream px-3 py-1 rounded-lg border border-pb-magenta/25"></span>
+          <span id="pmMoment"
+            class="inline-block text-xs font-extrabold text-pb-wine-dark bg-pb-yellow px-3 py-1 rounded-lg"></span>
+        </div>
+
+        <p id="pmBenefit" class="mt-3 text-sm text-slate-700 leading-relaxed"></p>
+
+        <div id="pmVariantsWrap" class="hidden mt-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-pb-wine mb-2">Elige tono / variante</p>
+          <div id="pmVariantsList" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Variantes disponibles">
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-2xl bg-pb-cream border border-pb-wine/15 space-y-2.5 text-sm">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-pb-wine">Ideal para</p>
+            <p id="pmIdealFor" class="text-slate-700 mt-0.5"></p>
+          </div>
+          <div class="pt-2 border-t border-pb-wine/10">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-pb-wine">Cómo usarlo</p>
+            <p id="pmHowToUse" class="text-slate-700 mt-0.5"></p>
+          </div>
+          <div class="pt-2 border-t border-pb-wine/10">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-pb-wine">Combina mejor con</p>
+            <p id="pmPairsWith" class="text-slate-700 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="pmAddBtn" type="button"
+            class="w-full py-3.5 px-4 rounded-xl bg-pb-wine hover:bg-pb-magenta text-white font-extrabold text-sm transition-colors shadow-sm">
+            + Agregar al pedido
+          </button>
+          <a id="pmWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-extrabold text-sm transition-colors shadow-sm inline-flex items-center justify-center gap-2">
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BASE DE DATOS MODULAR DEL CATÁLOGO (30 productos · escalable a 120+) -->
+  <script src="./assets/data/catalogo.js"></script>
+
+  <!-- LÓGICA DE LA APLICACIÓN -->
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN PRINCIPAL (Edita estos dos datos con tus enlaces reales)
+    // =========================================================================
+    const WHATSAPP_NUMBER = '584127889545'; // Formato internacional sin '+'
+    const GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Chacaito+Caracas+Venezuela';
+
+    // =========================================================================
+    // BASE DE DATOS DEL CATÁLOGO E INFO-PRODUCTOS
+    // =========================================================================
+    const PRODUCTS = Array.isArray(window.PB_PRODUCTS) ? window.PB_PRODUCTS : [];
+
+    const INFOPRODUCTS = [
+      { id: 'info-manual', name: 'Manual de Rutina Inteligente (PDF)', active: 'PRIMER Digital', price: 5 },
+      { id: 'info-masterclass', name: 'Masterclass: Activos que Sí Funcionan', active: 'PRIMER Digital', price: 9 },
+      { id: 'info-bitacora', name: 'Bitácora de Piel & Cabello', active: 'PRIMER Digital', price: 7 }
+    ];
+
+    const ARTICLES = [
+      {
+        tag: 'Skincare Inteligente',
+        title: '¿Por qué no necesitas una rutina de 10 pasos?',
+        paragraphs: [
+          'Aplicar demasiados productos aumenta el riesgo de irritación y encarece tu rutina sin mejorar los resultados. La dermatología cosmética respalda el enfoque minimalista: limpiar sin agredir, tratar con 1 o 2 activos específicos y proteger del sol todos los días.',
+          'En Punto Belleza aplicamos la regla 80/20: el 80% de tu resultado viene de ser constante con los esenciales bien formulados.'
+        ]
+      },
+      {
+        tag: 'Cuidado Capilar de Eficacia',
+        title: 'Hidratación vs. Nutrición vs. Reconstrucción',
+        paragraphs: [
+          'Si tu cabello se siente áspero y opaco, necesita Hidratación (glicerina, pantenol, aloe). Si tiene exceso de frizz y volumen descontrolado, pide Nutrición (lípidos y aceites ligeros como escualano o argán).',
+          'Si se parte al peinarlo o pasó por decoloración, requiere Reconstrucción (aminoácidos y proteínas vegetales). Alternar según lo que siente tu fibra evita el efecto pesado.'
+        ]
+      },
+      {
+        tag: 'Maquillaje No Comedogénico',
+        title: 'Maquillaje respirable para el clima de Caracas',
+        paragraphs: [
+          'El calor y la humedad hacen que las bases muy densas se oxiden y obstruyan los poros. Optar por tintas de piel con niacinamida o escualano y sellar solo la zona T con polvo mineral fino mantiene el rostro fresco todo el día.',
+          'Recuerda siempre retirar con doble limpieza por la noche para mantener tu piel libre de imperfecciones.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL Y PERSISTENCIA (localStorage)
+    // =========================================================================
+    const CART_STORAGE_KEY = 'puntoBelleza_cart_v1';
+    const PREFS_STORAGE_KEY = 'puntoBelleza_prefs_v1';
+    const ZONE_LABELS = { skincare: 'Skincare', capilar: 'Capilar', maquillaje: 'Maquillaje' };
+    const PAGE_SIZE = 12;
+
+    let currentZone = 'all';
+    let currentSubcategory = 'all';
+    let currentRatio = 'all';
+    let currentSort = 'recommended';
+    let searchTerm = '';
+    let visibleLimit = PAGE_SIZE;
+    let activeModalProductId = null;
+    let selectedModalVariant = '';
+    let cart = [];
+    let checkoutPrefs = {
+      delivery: 'Retiro en Taquilla Chacaíto',
+      payment: 'Pago Móvil',
+      note: ''
+    };
+
+    function normalizeText(value) {
+      return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function escapeAttr(value) {
+      return String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;');
+    }
+
+    function makeCartKey(id, variant) {
+      return variant ? `${id}::${variant}` : id;
+    }
+
+    function savePersistedState() {
+      try {
+        const compactCart = cart.map(item => ({ id: item.id, variant: item.variant || '', qty: item.qty }));
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(compactCart));
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(checkoutPrefs));
+      } catch (_) {
+        // Fallback silencioso si el navegador bloquea almacenamiento local
+      }
+    }
+
+    function loadPersistedState() {
+      try {
+        const rawCart = localStorage.getItem(CART_STORAGE_KEY);
+        if (rawCart) {
+          const parsed = JSON.parse(rawCart);
+          if (Array.isArray(parsed)) {
+            cart = parsed
+              .map(entry => {
+                const found = findItemById(entry && entry.id);
+                const qty = Number(entry && entry.qty);
+                const variant = typeof (entry && entry.variant) === 'string' ? entry.variant.slice(0, 60) : '';
+                if (!found || !(qty > 0)) return null;
+                return {
+                  ...found,
+                  variant,
+                  cartKey: makeCartKey(found.id, variant),
+                  qty: Math.min(99, Math.floor(qty))
+                };
+              })
+              .filter(Boolean);
+          }
+        }
+        const rawPrefs = localStorage.getItem(PREFS_STORAGE_KEY);
+        if (rawPrefs) {
+          const parsedPrefs = JSON.parse(rawPrefs);
+          if (parsedPrefs && typeof parsedPrefs === 'object') {
+            const validDeliveries = [
+              'Retiro en Taquilla Chacaíto',
+              'Delivery en Caracas',
+              'Envío Nacional (MRW / Zoom / Tealca)'
+            ];
+            const validPayments = ['Pago Móvil', 'Transferencia', 'Zelle', 'Binance Pay', 'Divisas en efectivo'];
+            if (validDeliveries.includes(parsedPrefs.delivery)) checkoutPrefs.delivery = parsedPrefs.delivery;
+            if (validPayments.includes(parsedPrefs.payment)) checkoutPrefs.payment = parsedPrefs.payment;
+            if (typeof parsedPrefs.note === 'string') checkoutPrefs.note = parsedPrefs.note.slice(0, 120);
+          }
+        }
+      } catch (_) {
+        cart = [];
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL CATÁLOGO, SUBCATEGORÍAS, PAGINACIÓN Y FICHA RÁPIDA
+    // =========================================================================
+    function updateZoneCounts() {
+      ['skincare', 'capilar', 'maquillaje'].forEach(zone => {
+        const el = document.getElementById(`zoneCount-${zone}`);
+        if (!el) return;
+        const count = PRODUCTS.filter(p => p.zone === zone).length;
+        el.textContent = `${count} prod.`;
+      });
+    }
+
+    function renderSubcategoryBar() {
+      const bar = document.getElementById('subcategoryBar');
+      if (!bar) return;
+
+      if (currentZone === 'all') {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      const subs = [...new Set(
+        PRODUCTS.filter(p => p.zone === currentZone && p.subcategory).map(p => p.subcategory)
+      )];
+
+      if (!subs.length) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const allBtn = `
+        <button type="button" onclick="setSubcategoryFilter('all')" aria-pressed="${currentSubcategory === 'all'}"
+          class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${currentSubcategory === 'all' ? 'bg-pb-wine text-white border-pb-wine shadow-sm' : 'bg-pb-cream text-pb-wine border-pb-wine/20 hover:border-pb-magenta'}">
+          Todo ${ZONE_LABELS[currentZone]}
+        </button>`;
+
+      const subBtns = subs.map(sub => {
+        const isActive = currentSubcategory === sub;
+        return `
+          <button type="button" onclick="setSubcategoryFilter('${escapeAttr(sub)}')" aria-pressed="${isActive}"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${isActive ? 'bg-pb-magenta text-white border-pb-magenta shadow-sm' : 'bg-white text-pb-wine border-pb-wine/20 hover:border-pb-magenta'}">
+            ${sub}
+          </button>`;
+      }).join('');
+
+      bar.innerHTML = `<span class="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mr-1">Subcategoría:</span>${allBtn}${subBtns}`;
+    }
+
+    function setSubcategoryFilter(sub) {
+      currentSubcategory = currentSubcategory === sub ? 'all' : sub;
+      visibleLimit = PAGE_SIZE;
+      renderSubcategoryBar();
+      renderCatalog();
+    }
+
+    function buildProductFallbackSvg(p, suffix = 'card') {
+      return `
+        <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(p.name)}">
+          <defs>
+            <linearGradient id="prodBg-${p.id}-${suffix}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5C0037"/>
+              <stop offset="100%" stop-color="#9E005F"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#prodBg-${p.id}-${suffix})"/>
+          <rect x="24" y="24" width="352" height="252" rx="18" fill="#FDFBF7" opacity="0.08" stroke="#E5C185" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <circle cx="200" cy="118" r="34" fill="#E6F500"/>
+          <path d="M182 126L179 110L189 117L200 103L211 117L221 110L218 126H182Z" stroke="#9E005F" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+          <text x="200" y="185" text-anchor="middle" fill="#E5C185" font-family="Georgia, serif" font-size="16" font-weight="bold">PUNTO BELLEZA</text>
+          <text x="200" y="210" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" opacity="0.9">${p.active}</text>
+        </svg>`;
+    }
+
+    function getFilteredProducts() {
+      const q = normalizeText(searchTerm.trim());
+      const filtered = PRODUCTS.filter(p => {
+        const matchZone = currentZone === 'all' || p.zone === currentZone;
+        const matchSub = currentSubcategory === 'all' || p.subcategory === currentSubcategory;
+        const matchRatio = currentRatio === 'all' || p.ratio === currentRatio;
+        const matchSearch = !q ||
+          normalizeText(p.name).includes(q) ||
+          normalizeText(p.active).includes(q) ||
+          normalizeText(p.benefit).includes(q) ||
+          normalizeText(p.subcategory).includes(q) ||
+          normalizeText(p.brand).includes(q) ||
+          normalizeText(p.idealFor).includes(q);
+        return matchZone && matchSub && matchRatio && matchSearch;
+      });
+
+      if (currentSort === 'price-asc') {
+        return [...filtered].sort((a, b) => a.price - b.price);
+      }
+      if (currentSort === 'price-desc') {
+        return [...filtered].sort((a, b) => b.price - a.price);
+      }
+      // Orden recomendado: en stock primero, luego 80% Esenciales antes de 20% Tendencia
+      return [...filtered].sort((a, b) => {
+        const stockDiff = (b.inStock !== false ? 1 : 0) - (a.inStock !== false ? 1 : 0);
+        if (stockDiff !== 0) return stockDiff;
+        return Number(b.ratio) - Number(a.ratio);
+      });
+    }
+
+    function loadMoreProducts() {
+      visibleLimit += PAGE_SIZE;
+      renderCatalog();
+    }
+
+    function showAllProducts() {
+      visibleLimit = PRODUCTS.length;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const countEl = document.getElementById('catalogCount');
+      const paginationEl = document.getElementById('catalogPagination');
+      const showingTextEl = document.getElementById('catalogShowingText');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      const filtered = getFilteredProducts();
+
+      const activeTags = [];
+      if (currentZone !== 'all') activeTags.push(ZONE_LABELS[currentZone]);
+      if (currentSubcategory !== 'all') activeTags.push(currentSubcategory);
+      if (currentRatio === '80') activeTags.push('80% Esenciales');
+      if (currentRatio === '20') activeTags.push('20% Tendencia');
+      const suffix = activeTags.length ? ` · ${activeTags.join(' · ')}` : '';
+      countEl.textContent = `${filtered.length} producto${filtered.length === 1 ? '' : 's'}${suffix}`;
+
+      if (!filtered.length) {
+        paginationEl.classList.add('hidden');
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-pb-cream rounded-2xl border border-pb-wine/10">
+            <p class="font-bold text-pb-wine">No encontramos productos con ese filtro o activo.</p>
+            <button type="button" onclick="resetCatalogFilters()" class="mt-3 px-5 py-2 rounded-full bg-pb-magenta text-white text-xs font-bold">Mostrar todo el catálogo</button>
+          </div>`;
+        return;
+      }
+
+      const visibleItems = filtered.slice(0, visibleLimit);
+      const remaining = filtered.length - visibleItems.length;
+
+      grid.innerHTML = visibleItems.map(p => {
+        const isOut = p.inStock === false;
+        const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
+        const variantHint = hasVariants
+          ? `<p class="mt-1.5 text-[11px] font-semibold text-slate-600">${p.variants.length} tono${p.variants.length === 1 ? '' : 's'} disponible${p.variants.length === 1 ? '' : 's'}</p>`
+          : '';
+        const actionBtn = isOut
+          ? `<button type="button" onclick="openProductModal('${p.id}')" class="px-3.5 py-2.5 min-h-[40px] rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Agotado</button>`
+          : (hasVariants
+            ? `<button type="button" onclick="openProductModal('${p.id}')" class="px-4 py-2.5 min-h-[40px] rounded-xl bg-pb-wine hover:bg-pb-magenta text-white text-xs font-bold transition-colors">Elegir tono</button>`
+            : `<button type="button" onclick="addToCart('${p.id}')" class="px-4 py-2.5 min-h-[40px] rounded-xl bg-pb-wine hover:bg-pb-magenta text-white text-xs font-bold transition-colors">+ Agregar</button>`);
+
+        return `
+        <article class="group bg-pb-cream rounded-2xl border border-pb-wine/10 hover:border-pb-magenta hover:shadow-md transition-all flex flex-col justify-between overflow-hidden ${isOut ? 'opacity-80' : ''}">
+          <div>
+            <button type="button" onclick="openProductModal('${p.id}')" class="block w-full text-left relative aspect-[4/3] bg-white overflow-hidden border-b border-pb-wine/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-pb-magenta" aria-label="Ver ficha rápida de ${escapeAttr(p.name)}">
+              <img src="${p.img}" alt="${escapeAttr(p.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full">${buildProductFallbackSvg(p, 'card')}</div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                <span class="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-pb-wine text-[11px] font-bold uppercase shadow-sm">${p.subcategory || ZONE_LABELS[p.zone]}</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shadow-sm ${isOut ? 'bg-slate-800 text-white' : (p.ratio === '80' ? 'bg-pb-yellow text-pb-wine-dark' : 'bg-pb-magenta text-white')}">
+                  ${isOut ? 'Agotado' : (p.ratio === '80' ? '80% Esencial' : '20% Tendencia')}
+                </span>
+              </div>
+            </button>
+            <div class="p-5 pb-0">
+              <button type="button" onclick="openProductModal('${p.id}')" class="text-left font-serif font-bold text-lg text-pb-wine hover:text-pb-magenta transition-colors leading-snug">
+                ${p.name}
+              </button>
+              <p class="mt-2 inline-block text-xs font-bold text-pb-magenta bg-white px-2.5 py-1 rounded-lg border border-pb-magenta/20">
+                Activo: ${p.active}
+              </p>
+              <p class="mt-2.5 text-xs text-slate-600 leading-relaxed">${p.benefit}</p>
+              ${variantHint}
+              <button type="button" onclick="openProductModal('${p.id}')" class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-pb-wine hover:text-pb-magenta underline underline-offset-2 transition-colors">
+                Ver activo y uso →
+              </button>
+            </div>
+          </div>
+          <div class="mx-5 my-5 pt-4 border-t border-pb-wine/10 flex items-center justify-between gap-2">
+            <span class="text-xl font-extrabold text-pb-wine">$${p.price}</span>
+            ${actionBtn}
+          </div>
+        </article>`;
+      }).join('');
+
+      if (remaining > 0) {
+        paginationEl.classList.remove('hidden');
+        showingTextEl.textContent = `Mostrando ${visibleItems.length} de ${filtered.length} productos`;
+        const nextBatch = Math.min(PAGE_SIZE, remaining);
+        loadMoreBtn.textContent = `Mostrar ${nextBatch} más (quedan ${remaining})`;
+      } else if (filtered.length > PAGE_SIZE) {
+        paginationEl.classList.remove('hidden');
+        showingTextEl.textContent = `Mostrando los ${filtered.length} productos`;
+        loadMoreBtn.classList.add('hidden');
+        document.getElementById('showAllBtn').classList.add('hidden');
+      } else {
+        paginationEl.classList.add('hidden');
+      }
+
+      if (remaining > 0) {
+        loadMoreBtn.classList.remove('hidden');
+        document.getElementById('showAllBtn').classList.remove('hidden');
+      }
+    }
+
+    function updateModalActionLinks(p) {
+      const addBtn = document.getElementById('pmAddBtn');
+      const waBtn = document.getElementById('pmWhatsappBtn');
+      const isOut = p.inStock === false;
+      const variantLabel = selectedModalVariant ? ` (${selectedModalVariant})` : '';
+
+      if (isOut) {
+        addBtn.disabled = true;
+        addBtn.textContent = 'Agotado temporalmente';
+        addBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-slate-200 text-slate-600 font-extrabold text-sm cursor-not-allowed';
+        addBtn.onclick = null;
+        const waOut = `¡Hola Punto Belleza! Me gustaría que me avisen cuando vuelva a estar disponible *${p.name}${variantLabel}* (Activo: ${p.active}).`;
+        waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waOut)}`;
+        waBtn.textContent = 'Avisarme por WhatsApp';
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = selectedModalVariant ? `+ Agregar (${selectedModalVariant})` : '+ Agregar al pedido';
+        addBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-pb-wine hover:bg-pb-magenta text-white font-extrabold text-sm transition-colors shadow-sm';
+        addBtn.onclick = () => {
+          closeProductModal();
+          addToCart(p.id, selectedModalVariant);
+        };
+        const waText = `¡Hola Punto Belleza! Quiero consultar disponibilidad y asesoría sobre *${p.name}${variantLabel}* ($${p.price} · Activo: ${p.active}).`;
+        waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+        waBtn.textContent = 'Consultar por WhatsApp';
+      }
+    }
+
+    function selectModalVariant(variant) {
+      selectedModalVariant = variant;
+      const p = PRODUCTS.find(item => item.id === activeModalProductId);
+      if (!p) return;
+      renderModalVariants(p);
+      updateModalActionLinks(p);
+    }
+
+    function renderModalVariants(p) {
+      const wrap = document.getElementById('pmVariantsWrap');
+      const list = document.getElementById('pmVariantsList');
+      if (!Array.isArray(p.variants) || !p.variants.length) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = p.variants.map(v => {
+        const isSelected = v === selectedModalVariant;
+        return `
+          <button type="button" onclick="selectModalVariant('${escapeAttr(v)}')" aria-checked="${isSelected}" role="radio"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition-all ${isSelected ? 'border-pb-magenta bg-pb-magenta text-white shadow-sm' : 'border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta'}">
+            ${v}
+          </button>`;
+      }).join('');
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      activeModalProductId = p.id;
+      selectedModalVariant = Array.isArray(p.variants) && p.variants.length ? p.variants[0] : '';
+
+      const imgEl = document.getElementById('pmImg');
+      const fallbackEl = document.getElementById('pmFallbackSvg');
+      fallbackEl.innerHTML = buildProductFallbackSvg(p, 'modal');
+      fallbackEl.classList.add('hidden');
+      imgEl.classList.remove('hidden');
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      };
+      imgEl.alt = p.name;
+      imgEl.src = p.img;
+
+      document.getElementById('pmZone').textContent = p.subcategory ? `${ZONE_LABELS[p.zone]} · ${p.subcategory}` : ZONE_LABELS[p.zone];
+      const ratioEl = document.getElementById('pmRatio');
+      ratioEl.textContent = p.inStock === false ? 'Agotado' : (p.ratio === '80' ? '80% Esencial' : '20% Tendencia');
+      ratioEl.className = `px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${p.inStock === false ? 'bg-slate-800 text-white' : (p.ratio === '80' ? 'bg-pb-yellow text-pb-wine-dark' : 'bg-pb-magenta text-white')}`;
+
+      document.getElementById('pmTitle').textContent = p.name;
+      document.getElementById('pmPrice').textContent = `$${p.price}`;
+      document.getElementById('pmActive').textContent = `Activo clave: ${p.active}`;
+      document.getElementById('pmMoment').textContent = p.moment;
+      document.getElementById('pmBenefit').textContent = p.benefit;
+      document.getElementById('pmIdealFor').textContent = p.idealFor;
+      document.getElementById('pmHowToUse').textContent = p.howToUse;
+      document.getElementById('pmPairsWith').textContent = p.pairsWith;
+
+      renderModalVariants(p);
+      updateModalActionLinks(p);
+
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function syncActiveChips() {
+      const q = normalizeText(searchTerm.trim());
+      document.querySelectorAll('.active-chip').forEach(btn => {
+        const chipVal = normalizeText(btn.dataset.activeChip || '');
+        const isActive = q !== '' && q === chipVal;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-magenta bg-pb-magenta text-white shadow-sm transition-colors'
+          : 'active-chip px-3 py-1 min-h-[34px] sm:min-h-[30px] rounded-full text-xs font-bold border border-pb-wine/20 bg-pb-cream text-pb-wine hover:border-pb-magenta hover:text-pb-magenta transition-colors';
+      });
+    }
+
+    function scrollToCatalogResultsOnMobile() {
+      if (window.innerWidth >= 768) return;
+      const target = document.getElementById('catalogResultsBar');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleActiveChip(term) {
+      const next = normalizeText(searchTerm.trim()) === normalizeText(term) ? '' : term;
+      searchTerm = next;
+      visibleLimit = PAGE_SIZE;
+      document.getElementById('activeSearch').value = next;
+      syncActiveChips();
+      renderCatalog();
+      if (next) scrollToCatalogResultsOnMobile();
+    }
+
+    function setZoneFilter(zone) {
+      currentZone = currentZone === zone ? 'all' : zone;
+      currentSubcategory = 'all';
+      visibleLimit = PAGE_SIZE;
+      document.querySelectorAll('.zone-card').forEach(btn => {
+        const active = btn.dataset.zone === currentZone;
+        btn.classList.toggle('border-pb-magenta', active);
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('shadow-md', active);
+        btn.classList.toggle('border-pb-wine/15', !active);
+      });
+      renderSubcategoryBar();
+      renderCatalog();
+      scrollToCatalogResultsOnMobile();
+    }
+
+    function setRatioFilter(ratio, skipScroll = false) {
+      currentRatio = ratio;
+      visibleLimit = PAGE_SIZE;
+      const label = document.getElementById('donutLabel');
+      label.textContent = ratio === 'all' ? '80/20' : (ratio === '80' ? '80%' : '20%');
+      document.getElementById('donut80').style.opacity = ratio === '20' ? '0.35' : '1';
+      document.getElementById('donut20').style.opacity = ratio === '80' ? '0.35' : '1';
+      renderCatalog();
+      if (!skipScroll) scrollToCatalogResultsOnMobile();
+    }
+
+    function resetCatalogFilters() {
+      currentZone = 'all';
+      currentSubcategory = 'all';
+      currentRatio = 'all';
+      currentSort = 'recommended';
+      searchTerm = '';
+      visibleLimit = PAGE_SIZE;
+      document.getElementById('activeSearch').value = '';
+      document.getElementById('catalogSort').value = 'recommended';
+      document.querySelectorAll('.zone-card').forEach(btn => {
+        btn.classList.remove('border-pb-magenta', 'bg-white', 'shadow-md');
+        btn.classList.add('border-pb-wine/15');
+      });
+      renderSubcategoryBar();
+      syncActiveChips();
+      setRatioFilter('all', true);
+    }
+
+    document.getElementById('activeSearch').addEventListener('input', e => {
+      searchTerm = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      syncActiveChips();
+      renderCatalog();
+    });
+
+    document.getElementById('catalogSort').addEventListener('change', e => {
+      currentSort = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      renderCatalog();
+    });
+
+    // =========================================================================
+    // CARRITO, PREFERENCIAS DE ENTREGA/PAGO Y CIERRE POR WHATSAPP
+    // =========================================================================
+    function findItemById(id) {
+      return PRODUCTS.find(p => p.id === id) || INFOPRODUCTS.find(i => i.id === id);
+    }
+
+    function addToCart(id, variant = '') {
+      const product = findItemById(id);
+      if (!product || product.inStock === false) return;
+      const resolvedVariant = variant || (Array.isArray(product.variants) && product.variants.length ? product.variants[0] : '');
+      const cartKey = makeCartKey(id, resolvedVariant);
+      const existing = cart.find(item => item.cartKey === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, variant: resolvedVariant, cartKey, qty: 1 });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function updateQty(cartKey, delta) {
+      const idx = cart.findIndex(item => item.cartKey === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function setDeliveryMethod(method) {
+      checkoutPrefs.delivery = method;
+      renderDeliveryOptions();
+      savePersistedState();
+    }
+
+    function renderDeliveryOptions() {
+      document.querySelectorAll('.delivery-option').forEach(btn => {
+        const isSelected = btn.dataset.delivery === checkoutPrefs.delivery;
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        btn.className = isSelected
+          ? 'delivery-option w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-pb-magenta bg-pb-cream text-pb-wine text-xs font-extrabold shadow-sm transition-all'
+          : 'delivery-option w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-pb-wine/15 bg-white text-slate-700 hover:border-pb-magenta/60 text-xs font-bold transition-all';
+      });
+    }
+
+    function syncCheckoutInputs() {
+      const paymentEl = document.getElementById('cartPaymentMethod');
+      const noteEl = document.getElementById('cartDeliveryNote');
+      if (paymentEl) paymentEl.value = checkoutPrefs.payment;
+      if (noteEl) noteEl.value = checkoutPrefs.note;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+      const optionsEl = document.getElementById('cartCheckoutOptions');
+      const clearBtn = document.getElementById('clearCartBtn');
+      const checkoutBtn = document.getElementById('checkoutWhatsappBtn');
+      const mobileBar = document.getElementById('mobileCartBar');
+      const mobileCount = document.getElementById('mobileCartCount');
+      const mobileTotal = document.getElementById('mobileCartTotal');
+      const floatingWa = document.getElementById('floatingWhatsappBtn');
+
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalPrice = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `$${totalPrice.toFixed(2)}`;
+      if (mobileCount) mobileCount.textContent = `${totalQty} producto${totalQty === 1 ? '' : 's'}`;
+      if (mobileTotal) mobileTotal.textContent = `$${totalPrice.toFixed(2)}`;
+      savePersistedState();
+
+      if (!cart.length) {
+        optionsEl.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        checkoutBtn.disabled = true;
+        if (mobileBar) mobileBar.classList.add('hidden');
+        if (floatingWa) {
+          floatingWa.classList.remove('bottom-20', 'md:bottom-6');
+          floatingWa.classList.add('bottom-5', 'sm:bottom-6');
+        }
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-500">
+            <p class="font-bold text-pb-wine">Tu carrito está vacío</p>
+            <p class="text-xs mt-1">Agrega productos del catálogo o info-productos PRIMER.</p>
+          </div>`;
+        return;
+      }
+
+      optionsEl.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+      checkoutBtn.disabled = false;
+      if (mobileBar) mobileBar.classList.remove('hidden');
+      if (floatingWa) {
+        floatingWa.classList.remove('bottom-5', 'sm:bottom-6');
+        floatingWa.classList.add('bottom-20', 'md:bottom-6');
+      }
+
+      container.innerHTML = cart.map(item => {
+        const variantBadge = item.variant
+          ? `<span class="inline-block mt-0.5 text-[11px] font-bold text-pb-magenta">${item.variant}</span>`
+          : '';
+        return `
+        <div class="p-3.5 rounded-2xl border border-pb-wine/15 bg-pb-cream flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-bold text-sm text-pb-wine truncate">${item.name}</p>
+            ${variantBadge}
+            <p class="text-xs text-slate-600">$${item.price} c/u · Subtotal: <strong>$${(item.price * item.qty).toFixed(2)}</strong></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="updateQty('${escapeAttr(item.cartKey)}', -1)" aria-label="Quitar uno de ${escapeAttr(item.name)}" class="w-8 h-8 rounded-lg bg-white border border-pb-wine/20 font-bold text-pb-wine hover:bg-pb-wine hover:text-white transition-colors">−</button>
+            <span class="w-5 text-center text-sm font-bold">${item.qty}</span>
+            <button type="button" onclick="updateQty('${escapeAttr(item.cartKey)}', 1)" aria-label="Agregar uno más de ${escapeAttr(item.name)}" class="w-8 h-8 rounded-lg bg-white border border-pb-wine/20 font-bold text-pb-wine hover:bg-pb-wine hover:text-white transition-colors">+</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+    document.getElementById('cartPaymentMethod').addEventListener('change', e => {
+      checkoutPrefs.payment = e.target.value;
+      savePersistedState();
+    });
+
+    document.getElementById('cartDeliveryNote').addEventListener('input', e => {
+      checkoutPrefs.note = e.target.value.trim();
+      savePersistedState();
+    });
+
+    document.getElementById('checkoutWhatsappBtn').addEventListener('click', () => {
+      if (!cart.length) return;
+      const lines = cart.map(i => `• ${i.qty}x ${i.name}${i.variant ? ` (${i.variant})` : ''} ($${(i.price * i.qty).toFixed(2)})`);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const noteLine = checkoutPrefs.note ? `\n• Referencia / Zona: ${checkoutPrefs.note}` : '';
+      const msg = `¡Hola Punto Belleza! Quiero confirmar este pedido:\n\n${lines.join('\n')}\n\nTotal estimado: $${total.toFixed(2)}\n• Entrega: ${checkoutPrefs.delivery}\n• Método de pago: ${checkoutPrefs.payment}${noteLine}\n\n¿Me confirman disponibilidad y datos de pago?`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    // =========================================================================
+    // DIAGNÓSTICO INTERACTIVO PRIMER (3 PASOS)
+    // =========================================================================
+    const quizState = { area: null, need: null, budget: null };
+
+    const STEP2_MAP = {
+      skincare: [
+        { key: 'grasa', title: 'Brillo y poros visibles', desc: 'Busco equilibrar el sebo sin resecar.' },
+        { key: 'hidratacion', title: 'Piel tirante o deshidratada', desc: 'Necesito luminosidad y confort.' }
+      ],
+      capilar: [
+        { key: 'caida', title: 'Caída y falta de fuerza', desc: 'Quiero estimular el crecimiento.' },
+        { key: 'frizz', title: 'Frizz y daño por calor', desc: 'Busco reparación y suavidad.' }
+      ],
+      maquillaje: [
+        { key: 'ligero', title: 'Acabado piel natural', desc: 'Cobertura ligera que no tape poros.' },
+        { key: 'duracion', title: 'Control de brillo', desc: 'Maquillaje fresco para todo el día.' }
+      ]
+    };
+
+    function goToQuizStep(step) {
+      ['quizStep1', 'quizStep2', 'quizStep3', 'quizResult'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(`quizStep${step}`).classList.remove('hidden');
+      document.getElementById('stepIndicator').textContent = `Paso ${step} de 3`;
+      [1, 2, 3].forEach(n => {
+        const dot = document.getElementById(`dot${n}`);
+        dot.classList.toggle('bg-pb-magenta', n <= step);
+        dot.classList.toggle('bg-slate-200', n > step);
+      });
+    }
+
+    function selectQuizStep(step, value) {
+      if (step === 1) {
+        quizState.area = value;
+        const container = document.getElementById('step2Options');
+        container.innerHTML = STEP2_MAP[value].map(opt => `
+          <button type="button" onclick="selectQuizStep(2, '${opt.key}')" class="p-5 rounded-2xl border-2 border-pb-wine/15 hover:border-pb-magenta hover:bg-pb-cream text-left transition-all">
+            <p class="font-bold text-pb-wine text-lg">${opt.title}</p>
+            <p class="text-xs text-slate-600 mt-1">${opt.desc}</p>
+          </button>
+        `).join('');
+        goToQuizStep(2);
+      } else if (step === 2) {
+        quizState.need = value;
+        goToQuizStep(3);
+      } else if (step === 3) {
+        quizState.budget = value;
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      ['quizStep1', 'quizStep2', 'quizStep3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('quizResult').classList.remove('hidden');
+      document.getElementById('stepIndicator').textContent = 'Diagnóstico Completado';
+
+      const recommendations = {
+        skincare: {
+          title: 'Rutina Skincare Inteligente',
+          actives: 'Niacinamida 10% + Ceramidas + Fotoprotección SPF 50+',
+          advice: 'Prioriza limpieza suave, un activo regulador/hidratante según tu necesidad y protector solar diario.',
+          ids: quizState.budget === 'innovacion' ? ['sk-4', 'sk-3'] : ['sk-1', 'sk-2']
+        },
+        capilar: {
+          title: 'Protocolo Capilar de Eficacia',
+          actives: 'Romero + Biotina + Keratina Vegetal / Escualano',
+          advice: 'Combina estimulación en el cuero cabelludo con reparación de medios a puntas.',
+          ids: quizState.budget === 'innovacion' ? ['cap-3', 'cap-2'] : ['cap-1', 'cap-2']
+        },
+        maquillaje: {
+          title: 'Kit Maquillaje No Comedogénico',
+          actives: 'Escualano + Sílice Mineral + Péptidos',
+          advice: 'Fórmulas transpirables ideales para mantener la piel luminosa y libre de obstrucciones.',
+          ids: quizState.budget === 'innovacion' ? ['maq-1', 'maq-3'] : ['maq-1', 'maq-2']
+        }
+      };
+
+      const rec = recommendations[quizState.area];
+      document.getElementById('resultTitle').textContent = rec.title;
+      document.getElementById('resultActives').textContent = rec.actives;
+      document.getElementById('resultAdvice').textContent = rec.advice;
+
+      const suggested = rec.ids.map(id => findItemById(id)).filter(Boolean);
+      document.getElementById('resultProducts').innerHTML = suggested.map(p => `
+        <div class="p-4 rounded-2xl border border-pb-wine/15 bg-white flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm text-pb-wine">${p.name}</p>
+            <p class="text-xs text-slate-500">$${p.price} · ${p.active}</p>
+          </div>
+          <button type="button" onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-pb-wine hover:bg-pb-magenta text-white text-xs font-bold shrink-0">+ Agregar</button>
+        </div>
+      `).join('');
+
+      const waMsg = `¡Hola Punto Belleza! Acabo de hacer mi Consulta Rápida PRIMER:\n• Área: ${quizState.area}\n• Necesidad: ${quizState.need}\n• Enfoque: ${quizState.budget}\n• Activos sugeridos: ${rec.actives}\n¿Me ayudan a elegir mi rutina ideal?`;
+      document.getElementById('quizWhatsappBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+    }
+
+    function resetQuiz() {
+      quizState.area = null;
+      quizState.need = null;
+      quizState.budget = null;
+      goToQuizStep(1);
+    }
+
+    // =========================================================================
+    // VISÍTANOS: PESTAÑAS, RESPALDO SVG Y PREVISUALIZACIÓN LOCAL
+    // =========================================================================
+    const SPACE_DATA = {
+      taquilla: {
+        img: './assets/imagenes/taquilla-kiosko.jpeg',
+        badge: 'Taquilla Express · Chacaíto',
+        title: 'Taquilla Express Chacaíto',
+        caption: 'Módulo compacto de 3 metros diseñado para retiro inmediato de pedidos online, compra rápida 80/20 y mini-estación lateral de consulta PRIMER.',
+        benefits: [
+          'Retiro sin colas de pedidos realizados por WhatsApp.',
+          'Estación lateral con espejo iluminado y tablet PRIMER.',
+          'Stock visible 80/20 organizado por Skincare, Capilar y Maquillaje.'
+        ],
+        svgTitle: 'TAQUILLA EXPRESS · CHACAÍTO',
+        svgSub: 'Coloca tu foto en ./assets/imagenes/taquilla-kiosko.jpeg o usa "Previsualizar foto local"'
+      },
+      tienda: {
+        img: './assets/imagenes/tienda-principal.jpeg',
+        badge: 'Tienda Experiencia · Proyección',
+        title: 'Tienda Experiencia Punto Belleza',
+        caption: 'Proyección arquitectónica de local completo con estanterías en roble claro, iluminación LED cálida, barra central de diagnóstico PRIMER y pared "Tu piel, tu corona".',
+        benefits: [
+          'Recorrido zonificado por activos y necesidades reales.',
+          'Barra central de Consulta Rápida PRIMER con asesoras.',
+          'Zona de prueba de texturas y acabados no comedogénicos.'
+        ],
+        svgTitle: 'TIENDA EXPERIENCIA · PROYECCIÓN',
+        svgSub: 'Coloca tu foto en ./assets/imagenes/tienda-principal.jpeg o usa "Previsualizar foto local"'
+      },
+      equipo: {
+        img: './assets/imagenes/uniformes-opciones1-2-3.jpeg',
+        badge: 'Asesoría & Equipo · Identidad',
+        title: 'Asesoría Experta & Uniformes',
+        caption: 'Equipo identificado con polo Deep Wine Burgundy y mandil fucsia en piso de venta, más túnica dermocosmética para la especialista en diagnóstico PRIMER.',
+        benefits: [
+          'Atención cercana con rigor científico y lenguaje claro.',
+          'Identificación visual por rol: Ventas/Taquilla y Especialista PRIMER.',
+          'Recomendaciones honestas ajustadas a tu piel y tu bolsillo.'
+        ],
+        svgTitle: 'ASESORÍA & EQUIPO · UNIFORMES',
+        svgSub: 'Coloca tu foto en ./assets/imagenes/uniformes-opciones1-2-3.jpeg o usa "Previsualizar foto local"',
+        gallery: [
+          {
+            label: 'Vista General',
+            img: './assets/imagenes/uniformes-opciones1-2-3.jpeg',
+            badge: 'Asesoría & Equipo · 3 Opciones',
+            caption: 'Línea completa de uniformes Punto Belleza: identidad visual diferenciada por rol en tienda, taquilla y diagnóstico PRIMER.',
+            svgTitle: 'ASESORÍA & EQUIPO · UNIFORMES',
+            svgSub: 'Coloca tu foto en ./assets/imagenes/uniformes-opciones1-2-3.jpeg o usa "Previsualizar foto local"'
+          },
+          {
+            label: 'Opción 1 · Polo',
+            img: './assets/imagenes/uniforme1-polo-mandil-corto.jpeg',
+            badge: 'Uniforme 01 · Polo + Mandil Corto',
+            caption: 'Opción 1: Polo institucional con mandil corto fucsia, pensado para agilidad y atención dinámica en taquilla express y piso de venta.',
+            svgTitle: 'UNIFORME 01 · POLO + MANDIL CORTO',
+            svgSub: 'Coloca tu foto en ./assets/imagenes/uniforme1-polo-mandil-corto.jpeg o usa "Previsualizar foto local"'
+          },
+          {
+            label: 'Opción 2 · Túnica',
+            img: './assets/imagenes/uniforme2-tunica-dermocosmetica.jpeg',
+            badge: 'Uniforme 02 · Túnica Dermocosmética',
+            caption: 'Opción 2: Túnica dermocosmética para la especialista en diagnóstico PRIMER, transmitiendo rigor científico y confianza.',
+            svgTitle: 'UNIFORME 02 · TÚNICA DERMOCOSMÉTICA',
+            svgSub: 'Coloca tu foto en ./assets/imagenes/uniforme2-tunica-dermocosmetica.jpeg o usa "Previsualizar foto local"'
+          },
+          {
+            label: 'Opción 3 · Delantal',
+            img: './assets/imagenes/uniforme3-polo-blanco-delantal-completo.jpeg',
+            badge: 'Uniforme 03 · Polo Blanco + Delantal',
+            caption: 'Opción 3: Polo blanco con delantal completo de marca, ideal para demostraciones de textura, pruebas de producto y asesoría en barra.',
+            svgTitle: 'UNIFORME 03 · POLO BLANCO + DELANTAL',
+            svgSub: 'Coloca tu foto en ./assets/imagenes/uniforme3-polo-blanco-delantal-completo.jpeg o usa "Previsualizar foto local"'
+          }
+        ]
+      }
+    };
+
+    let activeSpaceKey = 'taquilla';
+    let activeGalleryIndex = 0;
+    const localSpaceOverrides = {};
+
+    function buildSpaceFallbackSvg(title, sub) {
+      return `
+        <svg viewBox="0 0 800 450" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pbBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5C0037"/>
+              <stop offset="100%" stop-color="#9E005F"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#pbBg)"/>
+          <rect x="60" y="70" width="680" height="310" rx="22" fill="#FDFBF7" opacity="0.1" stroke="#E5C185" stroke-width="2" stroke-dasharray="8 6"/>
+          <rect x="110" y="290" width="580" height="60" rx="14" fill="#E6F500"/>
+          <rect x="230" y="302" width="340" height="36" rx="10" fill="#DE0085"/>
+          <text x="400" y="325" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="16" font-weight="bold">PUNTO BELLEZA</text>
+          <text x="400" y="175" text-anchor="middle" fill="#E5C185" font-family="Georgia, serif" font-size="26" font-weight="bold">${title}</text>
+          <text x="400" y="212" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" opacity="0.9">${sub}</text>
+        </svg>`;
+    }
+
+    function renderSpaceViewer(item, overrideKey) {
+      const imgEl = document.getElementById('spacePreviewImg');
+      const fallbackEl = document.getElementById('spaceFallbackSvg');
+
+      fallbackEl.innerHTML = buildSpaceFallbackSvg(item.svgTitle, item.svgSub);
+      fallbackEl.classList.add('hidden');
+      imgEl.classList.remove('hidden');
+
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      };
+      imgEl.alt = item.badge || item.title || 'Proyección física de Punto Belleza';
+      imgEl.src = localSpaceOverrides[overrideKey] || item.img;
+
+      document.getElementById('spaceBadge').textContent = item.badge;
+      document.getElementById('spaceCaption').textContent = item.caption;
+    }
+
+    function selectSpaceGalleryItem(idx) {
+      const data = SPACE_DATA[activeSpaceKey];
+      if (!data || !data.gallery || !data.gallery[idx]) return;
+      activeGalleryIndex = idx;
+      renderSpaceViewer(data.gallery[idx], `${activeSpaceKey}:${idx}`);
+      renderSpaceGalleryBar(data.gallery);
+    }
+
+    function renderSpaceGalleryBar(gallery) {
+      const bar = document.getElementById('spaceGalleryBar');
+      if (!gallery || !gallery.length) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.innerHTML = gallery.map((item, idx) => {
+        const isActive = idx === activeGalleryIndex;
+        return `
+          <button type="button" onclick="selectSpaceGalleryItem(${idx})" aria-pressed="${isActive}"
+            class="group text-left rounded-2xl p-1.5 border-2 transition-all ${isActive ? 'border-pb-magenta bg-white shadow-md ring-2 ring-pb-magenta/20' : 'border-pb-wine/15 bg-pb-cream hover:border-pb-magenta/60'}">
+            <div class="aspect-video w-full rounded-xl overflow-hidden bg-pb-wine-dark">
+              <img src="${item.img}" alt="${item.label}" loading="lazy" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" />
+            </div>
+            <span class="mt-1.5 block text-[11px] font-bold truncate px-1 ${isActive ? 'text-pb-magenta' : 'text-pb-wine'}">${item.label}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function setSpaceTab(key) {
+      activeSpaceKey = key;
+      activeGalleryIndex = 0;
+      const data = SPACE_DATA[key];
+
+      document.querySelectorAll('.space-tab').forEach(btn => {
+        const isCurrent = btn.id === `tab-${key}`;
+        btn.className = isCurrent
+          ? 'space-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-pb-wine text-white shadow-md'
+          : 'space-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-pb-wine border border-pb-wine/20 hover:border-pb-magenta';
+      });
+
+      if (data.gallery && data.gallery.length) {
+        renderSpaceViewer(data.gallery[0], `${key}:0`);
+        renderSpaceGalleryBar(data.gallery);
+      } else {
+        renderSpaceViewer(data, key);
+        renderSpaceGalleryBar(null);
+      }
+
+      document.getElementById('spacePanelTitle').textContent = data.title;
+      document.getElementById('spaceBenefits').innerHTML = data.benefits.map(b => `
+        <li class="flex items-start gap-2">
+          <span class="text-pb-magenta font-extrabold">✓</span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+    }
+
+    document.getElementById('localPhotoInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const data = SPACE_DATA[activeSpaceKey];
+      if (data && data.gallery && data.gallery.length) {
+        localSpaceOverrides[`${activeSpaceKey}:${activeGalleryIndex}`] = url;
+        selectSpaceGalleryItem(activeGalleryIndex);
+      } else {
+        localSpaceOverrides[activeSpaceKey] = url;
+        setSpaceTab(activeSpaceKey);
+      }
+      e.target.value = '';
+    });
+
+    // =========================================================================
+    // IDENTIDAD & EMPAQUE: SELECTOR DE 4 OPCIONES DE BOLSAS Y ARTE DE IMPRENTA
+    // =========================================================================
+    const PACKAGING_DATA = {
+      lookbook: {
+        label: 'Lookbook (1–3)',
+        img: './assets/imagenes/bolsas-lookbook-opciones1-2-3.jpg',
+        badge: 'Lookbook Comparativo · Opciones 1, 2 y 3',
+        eventTag: 'Sistema Completo 80/20',
+        kicker: 'Sistema de Empaques Punto Belleza',
+        title: '4 Formatos para Diario, Delivery y Eventos',
+        summary: 'Conserva las 4 opciones listas en tu kit de marca y activa cada bolsa según la ocasión: eficiencia en el 80% de pedidos diarios y alto impacto visual en el 20% de regalos y fechas clave.',
+        occasion: 'Estrategia mixta: Diario (Pop/Kraft) + Regalos (Boutique Vino) + Campañas (Tote Bag).',
+        material: 'Cartulina sulfatada mate (210–300 g), Kraft natural (150–200 g) y lona de algodón crudo.',
+        caption: 'Comparativa oficial de las 3 bolsas de papel (Boutique Vino, Ciencia Pop y Kraft Express con sello QR), complementadas por la Tote Bag reutilizable.',
+        highlights: [
+          'Coherencia cromática 60-30-10 con la taquilla de Chacaíto, tienda y uniformes.',
+          'Tallas S, M y L estandarizadas para maquillaje, rutinas skincare y botellas capilares.',
+          'Troqueles vectoriales 1:1 y pliego A4 del sticker QR listos para enviar a imprenta.'
+        ],
+        printHref: './assets/imprenta/troqueles-bolsa-M-220x260x100mm-imprenta.pdf',
+        printLabel: 'Ver Troqueles Bolsa M (PDF)'
+      },
+      opcion1: {
+        label: '1. Boutique Vino',
+        img: './assets/imagenes/bolsa-opcion1-boutique-vino.jpg',
+        badge: 'Opción 1 · Boutique Vino & Corona',
+        eventTag: 'Regalos & Fechas Especiales',
+        kicker: 'Edición Premium Accesible',
+        title: 'Bolsa Boutique "Vino & Corona"',
+        summary: 'Acabado mate en Deep Wine Burgundy (#9E005F) con logotipo en Champagne Gold (#E5C185), fuelle fucsia con el lema "Tu piel, tu corona" y papel de seda amarillo que convierte cada entrega en un momento fotografiable.',
+        occasion: 'Regalos, Día de las Madres, Navidad, Black Friday y kits de rutina completa.',
+        material: 'Cartulina sulfatada 250 g laminado mate + cordón trenzado algodón + papel seda amarillo.',
+        caption: 'Opción 1 (Boutique Vino): pensada para compras de regalo, kits de rutina completa y temporadas especiales.',
+        highlights: [
+          'Proyecta lujo accesible sin perder la energía vibrante del isotipo fucsia y amarillo.',
+          'Refuerzo superior de 40 mm y base rígida de cartón para sostener frascos de vidrio.',
+          'Ideal para acompañar con tarjeta impresa "Tu piel, tu corona".'
+        ],
+        printHref: './assets/imprenta/troquel-bolsa-M-opcion1-boutique-vino.svg',
+        printLabel: 'Abrir Troquel Opción 1 (.SVG)'
+      },
+      opcion2: {
+        label: '2. Ciencia Pop',
+        img: './assets/imagenes/bolsa-opcion2-ciencia-pop-tamanos.jpg',
+        badge: 'Opción 2 · Ciencia Pop (Tallas S / M / L)',
+        eventTag: 'Piso de Venta Diario',
+        kicker: 'Alta Rotación en Tienda y Taquilla',
+        title: 'Bolsa "Ciencia Pop" — Familia S / M / L',
+        summary: 'Cuerpo crema mate luminoso con franja inferior Deep Wine resistente a roces y fuelles fucsia/amarillo. Incorpora un código QR en el fuelle lateral para llevar a la clienta directo a su Consulta PRIMER por WhatsApp.',
+        occasion: 'Compras diarias en tienda física, taquilla Chacaíto y entregas presenciales.',
+        material: 'Cartulina sulfatada 230 g mate + cinta grosgrain fucsia (M/L) o amarilla (S) + QR en fuelle.',
+        caption: 'Opción 2 (Ciencia Pop): disponible en tallas S (maquillaje), M (skincare) y L (capilar) con código QR directo a WhatsApp.',
+        highlights: [
+          'Ahorra tinta al usar base crema clara y mantiene máxima visibilidad en el centro comercial.',
+          'Franja inferior vino que disimula marcas al apoyar la bolsa en mostradores.',
+          'QR en el fuelle que incentiva la recompra cuando se termina el producto.'
+        ],
+        printHref: './assets/imprenta/troquel-bolsa-M-opcion2-ciencia-pop.svg',
+        printLabel: 'Abrir Troquel Opción 2 (.SVG)'
+      },
+      opcion3: {
+        label: '3. Kraft + QR',
+        img: './assets/imagenes/bolsas-opcion3-kraft-y-opcion4-tote.jpg',
+        badge: 'Opción 3 · Kraft Express & Sello QR',
+        eventTag: 'Delivery & Retiro Express',
+        kicker: 'Eficiencia Operativa 80%',
+        title: 'Bolsa Kraft Express + Sticker Sello QR',
+        summary: 'Papel kraft natural de alto gramaje impreso a 1 sola tinta Deep Wine para mantener el costo unitario al mínimo, sellada con nuestro sticker inviolable fucsia/amarillo con QR real hacia WhatsApp oficial.',
+        occasion: 'Delivery en Caracas, envíos nacionales (MRW/Zoom/Tealca) y retiros rápidos en taquilla.',
+        material: 'Kraft 180–200 g (1 tinta #9E005F) + asas retorcidas + Sticker adhesivo 50×120 mm con QR.',
+        caption: 'Opción 3 (izquierda): bolsa Kraft económica a 1 tinta sellada con el sticker inviolable QR (50 × 120 mm) hacia WhatsApp +58 412-7889545.',
+        highlights: [
+          'Máxima resistencia mecánica para traslados en moto y botellas capilares pesadas.',
+          'Sello inviolable doblado en la boca de la bolsa que garantiza producto intacto y original.',
+          'Pliego A4 incluido para imprimir 6 stickers a escala 1:1 cada vez que necesites reponer.'
+        ],
+        printHref: './assets/imprenta/sticker-sello-seguridad-qr-pliego-A4.pdf',
+        printLabel: 'Descargar Pliego A4 Sticker QR'
+      },
+      opcion4: {
+        label: '4. Tote Bag',
+        img: './assets/imagenes/bolsas-opcion3-kraft-y-opcion4-tote.jpg',
+        badge: 'Opción 4 · Tote Bag Reutilizable',
+        eventTag: 'Eventos & Fidelización VIP',
+        kicker: 'Pieza Coleccionable de Marca',
+        title: 'Tote Bag de Lona "Tu Piel, Tu Corona"',
+        summary: 'Bolso reutilizable en lona de algodón crudo con asas y fondo reforzado en Deep Wine Burgundy para evitar manchas por uso diario. Diseñada como incentivo de compra o edición limitada de eventos.',
+        occasion: 'Aniversarios, lanzamientos de activos, eventos presenciales y obsequio en compras sobre monto mínimo.',
+        material: 'Lona algodón 10–12 oz color crudo + asas y base Deep Wine (#9E005F) + serigrafía 3 tintas.',
+        caption: 'Opción 4 (derecha): Tote Bag reutilizable con base vino antimanchas, perfecta para fidelización, lanzamientos y elevar el ticket promedio.',
+        highlights: [
+          'Funciona como publicidad orgánica duradera cada vez que la clienta la usa en la ciudad.',
+          'Base oscura en tono vino que se mantiene impecable con el uso diario.',
+          'Excelente herramienta para promociones tipo "Gratis en rutinas completas".'
+        ],
+        printHref: './assets/docs/Proyeccion-de-empaques-bolsas.pdf',
+        printLabel: 'Ver Ficha en PDF Empaques'
+      }
+    };
+
+    const PACK_THUMBS = [
+      { key: 'lookbook', label: 'Lookbook (1–3)', img: './assets/imagenes/bolsas-lookbook-opciones1-2-3.jpg' },
+      { key: 'opcion1', label: '1. Boutique Vino', img: './assets/imagenes/bolsa-opcion1-boutique-vino.jpg' },
+      { key: 'opcion2', label: '2. Ciencia Pop S/M/L', img: './assets/imagenes/bolsa-opcion2-ciencia-pop-tamanos.jpg' },
+      { key: 'opcion3', label: '3 y 4. Kraft + Tote', img: './assets/imagenes/bolsas-opcion3-kraft-y-opcion4-tote.jpg' }
+    ];
+
+    let activePackKey = 'lookbook';
+
+    function renderPackThumbBar() {
+      const bar = document.getElementById('packThumbBar');
+      if (!bar) return;
+      bar.innerHTML = PACK_THUMBS.map(item => {
+        const isActive = item.key === activePackKey || (activePackKey === 'opcion4' && item.key === 'opcion3');
+        return `
+          <button type="button" onclick="setPackagingOption('${item.key}')" aria-pressed="${isActive}"
+            class="group text-left rounded-2xl p-1.5 border-2 transition-all ${isActive ? 'border-pb-magenta bg-white shadow-md ring-2 ring-pb-magenta/20' : 'border-pb-wine/15 bg-pb-cream hover:border-pb-magenta/60'}">
+            <div class="aspect-video w-full rounded-xl overflow-hidden bg-pb-wine-dark">
+              <img src="${item.img}" alt="${item.label}" loading="lazy" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" />
+            </div>
+            <span class="mt-1.5 block text-[11px] font-bold truncate px-1 ${isActive ? 'text-pb-magenta' : 'text-pb-wine'}">${item.label}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function setPackagingOption(key) {
+      const data = PACKAGING_DATA[key];
+      if (!data) return;
+      activePackKey = key;
+
+      document.querySelectorAll('.pack-tab').forEach(btn => {
+        const isCurrent = btn.id === `pack-tab-${key}`;
+        btn.setAttribute('aria-selected', String(isCurrent));
+        btn.className = isCurrent
+          ? 'pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-wine text-white shadow-md'
+          : 'pack-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-pb-cream text-pb-wine border border-pb-wine/20 hover:border-pb-magenta';
+      });
+
+      const imgEl = document.getElementById('packPreviewImg');
+      const fallbackEl = document.getElementById('packFallbackSvg');
+      fallbackEl.innerHTML = buildSpaceFallbackSvg(data.badge.toUpperCase(), data.caption);
+      fallbackEl.classList.add('hidden');
+      imgEl.classList.remove('hidden');
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      };
+      imgEl.src = data.img;
+      imgEl.alt = data.title;
+
+      document.getElementById('packBadge').textContent = data.badge;
+      document.getElementById('packEventTag').textContent = data.eventTag;
+      document.getElementById('packKicker').textContent = data.kicker;
+      document.getElementById('packTitle').textContent = data.title;
+      document.getElementById('packSummary').textContent = data.summary;
+      document.getElementById('packOccasion').textContent = data.occasion;
+      document.getElementById('packMaterial').textContent = data.material;
+      document.getElementById('packCaption').textContent = data.caption;
+      document.getElementById('packHighlights').innerHTML = data.highlights.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="text-pb-magenta font-extrabold">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const printBtn = document.getElementById('packPrintFileBtn');
+      printBtn.href = data.printHref;
+      printBtn.textContent = data.printLabel;
+
+      renderPackThumbBar();
+    }
+
+    // =========================================================================
+    // LEAD MAGNET (DESCARGA LOCAL INMEDIATA + OPCIÓN WHATSAPP), MODAL Y MENÚ
+    // =========================================================================
+    const LEAD_GUIDE_URL = './assets/guias/guia-express-etiquetas-punto-belleza.html';
+
+    document.getElementById('leadMagnetForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('leadEmail').value.trim();
+      const fb = document.getElementById('leadFeedback');
+      try {
+        localStorage.setItem('puntoBelleza_leadEmail_v1', email);
+      } catch (_) { }
+
+      const waGuideMsg = `¡Hola Punto Belleza! Quiero recibir también por WhatsApp la Guía Express de etiquetas cosméticas.\n• Mi correo: ${email}`;
+      const waGuideUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waGuideMsg)}`;
+
+      // Abre la Guía Express en una nueva pestaña (donde puede guardarse como PDF al instante)
+      window.open(LEAD_GUIDE_URL, '_blank', 'noopener');
+
+      fb.innerHTML = `
+        <p class="text-pb-yellow font-bold leading-snug">¡Tu Guía Express ya está lista!</p>
+        <p class="text-white/90 font-normal leading-snug">Se abrió en una nueva pestaña lista para leer o guardar como PDF. Si tu navegador bloqueó la pestaña o prefieres tenerla en tu chat:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <a href="${LEAD_GUIDE_URL}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-pb-yellow hover:bg-[#d8e600] text-pb-wine-dark font-extrabold text-xs transition-colors">
+            Abrir / Guardar PDF
+          </a>
+          <a href="${waGuideUrl}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-extrabold text-xs transition-colors">
+            Recibir por WhatsApp
+          </a>
+        </div>
+      `;
+      fb.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    function openArticleModal(idx) {
+      const art = ARTICLES[idx];
+      document.getElementById('modalTag').textContent = art.tag;
+      document.getElementById('modalTitle').textContent = art.title;
+      document.getElementById('modalBody').innerHTML = art.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    // Cierre por clic en fondo oscuro y tecla Escape en modales/carrito
+    document.getElementById('productModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeProductModal();
+    });
+    document.getElementById('articleModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeArticleModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      closeProductModal();
+      closeArticleModal();
+      closeCart();
+    });
+
+    // Acordeón accesible de Preguntas Frecuentes
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        const icon = btn.querySelector('.faq-icon');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        if (panel) panel.classList.toggle('hidden', isExpanded);
+        if (icon) icon.classList.toggle('rotate-180', !isExpanded);
+      });
+    });
+
+    // =========================================================================
+    // PANTALLA DE ACCESO PRIVADO (SHA-256 con respaldo para file://)
+    // =========================================================================
+    function sha256Fallback(text) {
+      const bytes = new TextEncoder().encode(text);
+      const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const bitLen = bytes.length * 8;
+      const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+      const padded = new Uint8Array(paddedLen);
+      padded.set(bytes);
+      padded[bytes.length] = 0x80;
+      const view = new DataView(padded.buffer);
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+      const W = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+      for (let i = 0; i < paddedLen; i += 64) {
+        for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+          const s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H = [
+          (H[0] + a) >>> 0, (H[1] + b) >>> 0, (H[2] + c) >>> 0, (H[3] + d) >>> 0,
+          (H[4] + e) >>> 0, (H[5] + f) >>> 0, (H[6] + g) >>> 0, (H[7] + h) >>> 0
+        ];
+      }
+      return H.map(x => x.toString(16).padStart(8, '0')).join('');
+    }
+
+    async function hashPassword(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return sha256Fallback(text);
+    }
+
+    (function initAccessGate() {
+      const cfg = window.PB_ACCESS_CONFIG;
+      const form = document.getElementById('accessGateForm');
+      const input = document.getElementById('accessPasswordInput');
+      const errorEl = document.getElementById('accessGateError');
+      const toggleBtn = document.getElementById('toggleAccessPwdBtn');
+      const eyeOpen = document.getElementById('eyeOpenIcon');
+      const eyeClosed = document.getElementById('eyeClosedIcon');
+
+      if (!cfg || !cfg.enabled || !form || !input) return;
+
+      if (document.documentElement.classList.contains('pb-gate-locked')) {
+        setTimeout(() => input.focus(), 60);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-label', isPwd ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        eyeOpen.classList.toggle('hidden', isPwd);
+        eyeClosed.classList.toggle('hidden', !isPwd);
+      });
+
+      input.addEventListener('input', () => {
+        errorEl.classList.add('hidden');
+      });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const candidate = input.value;
+        if (!candidate) {
+          errorEl.textContent = 'Escribe la contraseña para continuar.';
+          errorEl.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+        const digest = await hashPassword(candidate);
+        if (digest === cfg.passwordHash) {
+          try {
+            sessionStorage.setItem(cfg.storageKey, cfg.passwordHash);
+          } catch (_) { }
+          document.documentElement.classList.remove('pb-gate-locked');
+          input.value = '';
+          errorEl.classList.add('hidden');
+        } else {
+          errorEl.textContent = 'Contraseña incorrecta. Verifica mayúsculas y vuelve a intentarlo.';
+          errorEl.classList.remove('hidden');
+          input.select();
+        }
+      });
+    })();
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    const generalWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola Punto Belleza! Quisiera asesoría sobre activos, disponibilidad de productos o envíos.')}`;
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    document.getElementById('visitMapsBtn').href = GOOGLE_MAPS_URL;
+    document.getElementById('visitWhatsappBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola Punto Belleza! Quiero información sobre la Taquilla en Chacaíto y disponibilidad de productos.')}`;
+    document.getElementById('floatingWhatsappBtn').href = generalWaUrl;
+    document.getElementById('faqWhatsappBtn').href = generalWaUrl;
+    document.getElementById('footerWhatsappLink').href = generalWaUrl;
+
+    loadPersistedState();
+    syncCheckoutInputs();
+    renderDeliveryOptions();
+    updateZoneCounts();
+    renderSubcategoryBar();
+    syncActiveChips();
+    renderCatalog();
+    renderCart();
+    setSpaceTab('taquilla');
+    setPackagingOption('lookbook');
+  </script>
+</body>
+
+</html>
